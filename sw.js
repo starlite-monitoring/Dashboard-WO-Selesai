@@ -1,7 +1,7 @@
 /* STARLITE WO Visit - service worker (aplikasi bisa di-install di HP).
    Halaman & ikon: ambil dari jaringan dulu, simpan salinan untuk dibuka saat sinyal lemah.
    Data Spreadsheet / Google / peta TIDAK disimpan di sini (selalu terbaru). */
-const CACHE = 'wo-visit-v28-1';
+const CACHE = 'wo-visit-v28-2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

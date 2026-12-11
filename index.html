@@ -465,6 +465,7 @@ th.sortable{cursor:pointer;} .rtable-wrap th.sortable:hover{color:var(--blue);}
 .seg button{border:0;background:transparent;color:var(--mute);font:600 12.5px Inter,sans-serif;padding:6px 14px;border-radius:8px;cursor:pointer;}
 .hero-src{display:inline-flex;gap:6px;margin-left:10px;vertical-align:middle;text-transform:none;letter-spacing:0}.hero-src span{font:600 11px Inter,sans-serif;padding:2px 9px;border-radius:999px;color:#fff}.hero-src .hs-a{background:#7C3AED}.hero-src .hs-m{background:#2556D9}.hero-src b{font-weight:800}
 #rcaFilt label{font:600 12px Inter,sans-serif;color:var(--mute)}
+.fu-stn{display:flex;align-items:center;gap:8px;margin:14px 18px 0}.fu-stn[hidden]{display:none}.fu-stn label{font:600 12px Inter,sans-serif;color:var(--mute);white-space:nowrap}.fu-stn select{flex:1;min-width:0;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font:500 13px Inter,sans-serif}
 .seg button.on{background:var(--card);color:var(--blue);box-shadow:0 1px 3px rgba(15,23,42,.15);}
 .scope-wrap{position:relative;} .scope-pop{display:none;position:absolute;right:0;top:46px;width:360px;max-width:92vw;max-height:78vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 48px rgba(15,23,42,.28);padding:16px;z-index:60;}
 .scope-pop.show{display:block;} .scope-pop h3{margin:0 0 4px;font-size:15px;} .scope-pop .sm{font-size:12px;color:var(--mute);margin-bottom:10px;line-height:1.45;}
@@ -1937,7 +1938,7 @@ function renderWeekly(){
 const FU={q:'',sort:'open',onlyUrg:false,detUrg:false,lim:40};
 const FU_COL=['#2556D9','#0EA5E9','#7C3AED','#2FB584','#F59E0B','#EC4899','#14B8A6','#F97316'];
 (function(){ const v=document.createElement('div'); v.className='view'; v.id='v-followup'; $('v-kpi').parentNode.appendChild(v);
-  const o=document.createElement('div'); o.className='fu-ov'; o.id='fuOv'; o.innerHTML='<div class="fu-md"><h3 id="fuTitle"></h3><textarea id="fuTxt" readonly></textarea><div class="hint">Teks sudah dicoba disalin otomatis. Bila clipboard browser tidak aktif, klik area teks lalu tekan Ctrl+A kemudian Ctrl+C.</div><div class="ft"><button class="btn" id="fuClose">Tutup</button><button class="btn btn-primary" id="fuCopy">Salin ke Clipboard</button></div></div>'; document.body.appendChild(o);
+  const o=document.createElement('div'); o.className='fu-ov'; o.id='fuOv'; o.innerHTML='<div class="fu-md"><h3 id="fuTitle"></h3><div class="fu-stn" id="fuStnWrap" hidden><label for="fuStn">Filter stasiun</label><select id="fuStn"></select></div><textarea id="fuTxt" readonly></textarea><div class="hint">Teks sudah dicoba disalin otomatis. Bila clipboard browser tidak aktif, klik area teks lalu tekan Ctrl+A kemudian Ctrl+C.</div><div class="ft"><button class="btn" id="fuClose">Tutup</button><button class="btn btn-primary" id="fuCopy">Salin ke Clipboard</button></div></div>'; document.body.appendChild(o);
   $('fuClose').onclick=()=>o.classList.remove('show'); o.addEventListener('click',e=>{ if(e.target===o) o.classList.remove('show'); });
   $('fuCopy').onclick=()=>copyText($('fuTxt').value,true); })();
 function copyText(t,msg){
@@ -1983,6 +1984,18 @@ function fuMsg(m){
   if(FU_IKR.test(m.name)&&rows.some(r=>r.ikrp)) return ikrMsg({title:'ESKALASI WO VISIT',name:m.name,short:'TBG',unit:'WO Visit',rows,urgent:m.urgent,tail:fuTail()});
   return `🚨 *ESKALASI WO VISIT* 🚨\n\n📋 *Ringkasan* :\n*${m.name}*\n- ${nf(m.rows.length)} WO Visit Open\n- Over SLA (> 28 jam) : ${nf(m.urgent)}\n\n*Detail per ID pelanggan:*\n`+rows.map(r=>`- ${r.stasiun||r.region||'-'} - ${r.cust||r.id} - ${r.nama||'-'}`).join('\n')+`\n\n`+fuTail();
 }
+/* v28.2: Push Eskalasi bisa difilter per stasiun (mis. TOWER BERSAMA GROUP) */
+function fuOpen(m){
+  const grp=stnGroups(m.rows), w=$('fuStnWrap'), sel=$('fuStn');
+  const show=i=>{ const g=i===''?null:grp[+i], rows=g?g.rows:m.rows;
+    const sub={name:m.name,rows,urgent:rows.filter(r=>(umurJam(r)||0)>28).length};
+    $('fuTitle').textContent='Push Eskalasi — '+m.name+(g?' · Stasiun '+g.names.join(' & '):'');
+    $('fuTxt').value=fuMsg(sub); $('fuTxt').scrollTop=0; copyText($('fuTxt').value,false); };
+  w.hidden=grp.length<2;
+  sel.innerHTML=`<option value="">Semua stasiun (${nf(m.rows.length)} WO)</option>`+grp.map((g,i)=>({g,i})).sort((a,b)=>b.g.rows.length-a.g.rows.length||a.g.names[0].localeCompare(b.g.names[0])).map(({g,i})=>`<option value="${i}">${esc(g.names.join(' & '))} (${nf(g.rows.length)} WO · ${nf(g.rows.filter(r=>(umurJam(r)||0)>28).length)} urgent)</option>`).join('');
+  sel.value=''; sel.onchange=()=>show(sel.value);
+  show(''); $('fuOv').classList.add('show');
+}
 function renderFollowUp(){
   const root=$('v-followup'), all=fuGroups(), q=FU.q.toLowerCase();
   let arr=all.filter(m=>(!q||m.name.toLowerCase().includes(q))&&(!FU.onlyUrg||m.urgent>0));
@@ -2001,7 +2014,7 @@ function renderFollowUp(){
   $('fuDet').addEventListener('change',e=>{ FU.detUrg=e.target.checked; });
   if($('fuMore')) $('fuMore').addEventListener('click',()=>{ FU.lim+=60; renderFollowUp(); });
   const byName=Object.fromEntries(all.map(m=>[m.name,m]));
-  root.querySelectorAll('button[data-copy]').forEach(b=>b.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); const m=byName[b.dataset.copy]; $('fuTitle').textContent='Push Eskalasi — '+m.name; $('fuTxt').value=fuMsg(m); $('fuOv').classList.add('show'); copyText($('fuTxt').value,false); }));
+  root.querySelectorAll('button[data-copy]').forEach(b=>b.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); fuOpen(byName[b.dataset.copy]); }));
   root.querySelectorAll('details.fu').forEach(d=>d.addEventListener('toggle',()=>{ if(!d.open) return; const body=d.querySelector('.fu-body'); if(body.dataset.f) return; body.dataset.f=1; const m=byName[d.dataset.m];
     body.innerHTML=`<table class="fu-tbl"><thead><tr><th>Stasiun</th><th>ID Pelanggan</th><th>Nama</th><th>Status</th><th>Umur</th><th>SLA</th></tr></thead><tbody>${m.rows.slice(0,300).map(r=>`<tr><td class="c-st">${esc(r.stasiun||r.region||'-')}</td><td class="c-id"><button class="wo-link" data-i="${r._idx}">${esc(r.cust||r.id)}</button></td><td class="c-nm">${esc(r.nama||'-')}</td><td class="c-ss">${esc(r.statusRaw||'-')}</td><td class="c-um">${r.umur!=null?nf(r.umur)+' hr':'-'}</td><td class="c-sl">${r.sla==='OVER'?'<span class="b b-over">Over SLA</span>':'<span class="b b-ok">Dalam SLA</span>'}</td></tr>`).join('')}</tbody></table>${m.rows.length>300?`<div class="count">Menampilkan 300 dari ${nf(m.rows.length)} WO; pesan tetap memuat semua.</div>`:''}`;
     body.querySelectorAll('.wo-link').forEach(b=>b.addEventListener('click',()=>openDetail(+b.dataset.i))); }));
@@ -3061,7 +3074,7 @@ let PASANG=null;
 if('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 
 /* v23.2: cek versi baru (tanpa hapus aplikasi). Saat rilis: naikkan APP_VERSI di sini DAN di version.json. */
-const APP_VERSI='28.1';
+const APP_VERSI='28.2';
 let VERSI_BARU='';
 async function cekVersi(){
   if(!/^https?:/.test(location.protocol)) return;
