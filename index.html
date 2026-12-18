@@ -668,7 +668,8 @@ html,body{overscroll-behavior-y:contain;}
 .dgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:stretch;}
 .dgrid>.card{margin:0;min-width:0;}
 .dgrid .g-7{grid-column:span 7;} .dgrid .g-5{grid-column:span 5;}
-#dailyChartSec .seg{margin:0 0 8px!important;} #dailyChartSec .hint-scroll{display:none;}
+#dailyChartSec .seg{margin:0!important;} .d-ctrl{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:4px 0 10px;}
+#dailyTbl table tbody tr{cursor:pointer;} #dailyTbl tfoot td,#mitraSec tfoot td{padding:10px 12px;} #dailyTbl tfoot td{background:var(--card-2);font-weight:700;border-top:2px solid var(--line);} #dailyTbl .zero{color:var(--mute);font-weight:500!important;} #dailyChartSec .hint-scroll{display:none;}
 .d-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--card-2);overflow:hidden;}
 .ds{padding:10px 14px;display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line);min-width:0;}
 .ds:first-child{border-left:0;}
@@ -953,22 +954,22 @@ html{scroll-behavior:smooth;}
       <section class="card panel sec" id="srcSec" style="display:none"></section>
       <div class="dgrid sec">
       <section class="card panel g-12" id="dailyChartSec">
-        <div class="panel-head"><div><h2>WO Harian — CLOSE, OPEN, CANCEL</h2><div class="sub" id="dailySub"></div></div><div class="hint-scroll" id="dailyHint">↔ Geser grafik untuk melihat tanggal lain</div></div>
-        <div class="seg" id="dailyRange" style="margin:4px 0 10px"><button data-n="7">7 hari</button><button data-n="14">14 hari</button><button data-n="30">30 hari</button><button data-n="0">Semua</button></div>
+        <div class="panel-head"><div><h2>Rekap WO Harian</h2><div class="sub" id="dailySub"></div></div><div class="hint-scroll" id="dailyHint">Geser ke kiri untuk tanggal sebelumnya</div></div>
+        <div class="d-ctrl"><div class="seg" id="dailyRange"><button data-n="7">7 hari</button><button data-n="14">14 hari</button><button data-n="30">30 hari</button><button data-n="0">Semua</button></div><div class="seg" id="dailyView"><button data-v="chart">Grafik</button><button data-v="table">Tabel</button></div></div>
         <div class="hscroll" id="dailyScroll"><div class="cbox tall" id="dailyBox"><canvas id="chDaily"></canvas></div></div>
         <div class="rtable-wrap tall-wrap" id="dailyTbl" style="display:none"></div>
         <div class="d-stats" id="dailyStats"></div>
         <div class="legend-note" id="dailyNote"></div>
       </section>
       <section class="card panel g-12" id="mixSec">
-        <div class="panel-head"><div><h2>Komposisi WO — Status, SLA &amp; Region</h2><div class="sub">Klik bagian diagram atau batang untuk membuka daftar WO-nya</div></div></div>
+        <div class="panel-head"><div><h2>Komposisi WO</h2><div class="sub">Berdasarkan status WO, status SLA, dan region</div></div></div>
         <div class="mix-grid">
           <div class="mix-box" id="kompSec"><h3>Status WO</h3>
             <div class="donut-wrap"><div class="cbox" id="donutBox"><canvas id="chDonut"></canvas></div><div class="legend" id="legend"></div></div>
             <div class="open-break" id="openBreak"></div>
             <div class="legend-note" id="overNote"></div>
           </div>
-          <div class="mix-box" id="slaSec"><h3>Status SLA <small>kolom H</small></h3>
+          <div class="mix-box" id="slaSec"><h3>Status SLA</h3>
             <div class="sla-wrap"><div class="cbox" id="slaBox"><canvas id="chSla"></canvas></div><div class="legend" id="slaLegend"></div></div>
           </div>
           <div class="mix-box mix-reg" id="regSec"><h3>WO per Region</h3><div class="reg-sub"></div><div class="cbox" id="regBox"><canvas id="chReg"></canvas></div></div>
@@ -984,15 +985,12 @@ html{scroll-behavior:smooth;}
             <label for="bandLow">Rendah ≤</label><input type="number" id="bandLow" min="1">
             <label for="bandMid">Sedang ≤</label><input type="number" id="bandMid" min="1"></div></div>
         <div class="chips" id="bandChips"></div>
-        <div class="mitra-grid">
-          <div class="mitra-box"><div class="scroll-y"><div class="cbox" id="mitraBox"><canvas id="chMitra"></canvas></div></div></div>
-          <div class="mitra-box"><div class="rtable-wrap tall-wrap"><table><thead><tr><th>Rank</th><th>Mitra</th><th class="num">WO OPEN</th><th class="num">Kontribusi</th><th class="num">Over SLA</th><th>Beban</th></tr></thead><tbody id="mitraBody"></tbody><tfoot id="mitraFoot"></tfoot></table></div></div>
-        </div>
+        <div class="rtable-wrap tall-wrap"><table><thead><tr><th>Rank</th><th>Mitra</th><th class="num">WO OPEN</th><th class="num">Over SLA</th><th class="num">% Over SLA</th><th class="num">Kontribusi</th><th>Beban</th></tr></thead><tbody id="mitraBody"></tbody><tfoot id="mitraFoot"></tfoot></table></div>
       </section>
 
       <div class="sec"><div class="rca-top3" id="rcaTop3"></div></div>
       <section class="card panel sec" id="rcaSec">
-        <div class="panel-head"><div><h2>Analisis RCA — Root Cause Analysis</h2><div class="sub" id="rcaSub"></div></div><div class="seg" id="rcaKind"><button data-k="OPEN">WO OPEN</button><button data-k="SELESAI">WO CLOSE</button><button data-k="CANCEL">WO CANCEL</button></div></div>
+        <div class="panel-head"><div><h2>Analisis Penyebab (RCA)</h2><div class="sub" id="rcaSub"></div></div><div class="seg" id="rcaKind"><button data-k="OPEN">WO OPEN</button><button data-k="SELESAI">WO CLOSE</button><button data-k="CANCEL">WO CANCEL</button></div></div>
         <div class="ctrl" id="rcaFilt" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px"><label>Sumber WO</label><div class="seg" id="rcaSrc"><button data-k="">Semua</button><button data-k="AIDC">AIDC</button><button data-k="Mekari / CS">Mekari / CS</button></div><label style="margin-left:6px">SLA</label><div class="seg" id="rcaSla"><button data-k="">Semua</button><button data-k="OVER">Over SLA</button><button data-k="IN">Dalam SLA</button></div></div>
         <div class="rca-grid">
           <div class="rca-box"><h3>Diagram RCA Terbanyak</h3><div class="cbox tall" id="rcaBox"><canvas id="chRca"></canvas></div></div>
@@ -1007,8 +1005,8 @@ html{scroll-behavior:smooth;}
       </section>
 
       <section class="two two-eq sec">
-        <div class="card panel"><div class="panel-head"><div><h2>Komposisi RCA</h2><div class="sub">Porsi penyebab dari WO CLOSE</div></div></div><div class="cbox tall" id="rcaPieBox"><canvas id="chRcaPie"></canvas></div></div>
-        <div class="card panel"><div class="panel-head"><div><h2>RCA per Mitra</h2><div class="sub">Mitra dengan WO CLOSE terbanyak, dipecah per penyebab utama</div></div></div><div class="cbox tall" id="rcaMitraBox"><canvas id="chRcaMitra"></canvas></div></div>
+        <div class="card panel"><div class="panel-head"><div><h2>Komposisi RCA</h2><div class="sub">Proporsi penyebab per kategori</div></div></div><div class="cbox tall" id="rcaPieBox"><canvas id="chRcaPie"></canvas></div></div>
+        <div class="card panel"><div class="panel-head"><div><h2>RCA per Mitra</h2><div class="sub">10 mitra dengan jumlah WO terbanyak, dirinci per penyebab</div></div></div><div class="cbox tall" id="rcaMitraBox"><canvas id="chRcaMitra"></canvas></div></div>
       </section>
 
       
@@ -2031,10 +2029,10 @@ function renderHero(){
   const hA=hr.filter(r=>r.sumber===SRC_AIDC).length, hM=hr.filter(r=>r.sumber===SRC_CS).length;
   const srcLine=SRC_ON()?`<div class="hero-src"><span class="hs-a">AIDC <b>${nf(hA)}</b></span><span class="hs-m">Mekari / CS <b>${nf(hM)}</b></span></div>`:'';
   const tile=(l,v,c,pc)=>`<div class="ht ht-${l.toLowerCase().replace(/[^a-z]/g,'')}"><div class="hl">${l}</div><div class="hv">${nf(v)}</div><div class="hb"><i style="width:${Math.min(100,pc).toFixed(1)}%;background:${c}"></i></div><div class="hp">${pc.toFixed(1).replace('.',',')}%</div></div>`;
-  const h=new Date().getHours(), sal=h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam';
-  el.innerHTML=`<div class="hero-l"><div class="hero-k">${sal}</div><h2>Ringkasan WO Visit${MITRA_SEL?' — '+esc(MITRA_SEL):''}</h2><p>${nf(tot)} WO${M?' (Metabase)':''} · <b>${nf(hi.tot)} WO dibuat hari ini</b>${SRC_ON()?` (AIDC ${nf(hA)} · Mekari ${nf(hM)})`:''} · ${nf(todayN)} WO CLOSE hari ini · ${nf(urgM)} mitra memiliki WO OPEN Over SLA</p></div>
+  const sal='Data per '+fmtDate(new Date());
+  el.innerHTML=`<div class="hero-l"><div class="hero-k">${sal}</div><h2>Ringkasan WO Visit${MITRA_SEL?' — '+esc(MITRA_SEL):''}</h2><p>Total ${nf(tot)} WO${M?' (Metabase)':''}. Hari ini tercatat <b>${nf(hi.tot)} WO baru</b>${SRC_ON()?` (AIDC ${nf(hA)}, Mekari ${nf(hM)})`:''} dan ${nf(todayN)} WO CLOSE. Terdapat ${nf(urgM)} mitra dengan WO OPEN yang melewati SLA.</p></div>
    <div class="hero-ring" style="--p:${cr.toFixed(1)}"><div class="rin"><b>${cr.toFixed(1).replace('.',',')}%</b><span>WO CLOSE</span></div></div>
-   <div class="hero-t"><div class="hero-cap">WO dibuat hari ini · ${nf(hi.tot)}${srcLine}</div>${tile('Close',hi.close,'#34D399',hi.tot?hi.close/hi.tot*100:0)}${tile('Open',hi.open,'#60A5FA',hi.tot?hi.open/hi.tot*100:0)}${tile('Cancel',hi.cancel,'#F87171',hi.tot?hi.cancel/hi.tot*100:0)}${tile('Over SLA',hi.ov,'#FBBF24',hi.tot?hi.ov/hi.tot*100:0)}</div>`;
+   <div class="hero-t"><div class="hero-cap">WO baru hari ini: ${nf(hi.tot)}${srcLine}</div>${tile('Close',hi.close,'#34D399',hi.tot?hi.close/hi.tot*100:0)}${tile('Open',hi.open,'#60A5FA',hi.tot?hi.open/hi.tot*100:0)}${tile('Cancel',hi.cancel,'#F87171',hi.tot?hi.cancel/hi.tot*100:0)}${tile('Over SLA',hi.ov,'#FBBF24',hi.tot?hi.ov/hi.tot*100:0)}</div>`;
 }
 
 function saveScroll(){ try{ sessionStorage.setItem('sl_scroll',JSON.stringify({v:VIEW,y:Math.round(window.scrollY||0)})); }catch(e){} }
@@ -2313,7 +2311,7 @@ function renderUmur(){
   const lewat=UMUR_B.filter(b=>b.min>=28).reduce((a,b)=>a+cnt[b.k],0), p1=v=>(nh?v/nh*100:0).toFixed(1).replace('.',',')+'%';
   const ms=Object.keys(perM).sort((a,b)=>perM[b].t-perM[a].t||a.localeCompare(b)), show=UMUR_ALL?ms:ms.slice(0,10);
   let mx=1; ms.forEach(m=>UMUR_B.forEach(b=>{ if((perM[m][b.k]||0)>mx) mx=perM[m][b.k]; }));
-  el.innerHTML=`<div class="panel-head"><div><h2>Umur WO OPEN</h2><div class="sub">Dihitung dari Work Order Created At sampai sekarang · batas SLA 28 jam · klik angka untuk membuka daftar WO</div></div></div>
+  el.innerHTML=`<div class="panel-head"><div><h2>Umur WO OPEN</h2><div class="sub">Dihitung sejak WO dibuat hingga saat ini. Batas SLA 28 jam.</div></div></div>
     <div class="um-stats">
       <div class="um-st"><div class="k">Total WO OPEN</div><div class="v">${nf(op.length)}</div></div>
       <div class="um-st warn"><div class="k">Lewat 28 jam</div><div class="v">${nf(lewat)}<small>${p1(lewat)}</small></div></div>
@@ -2373,20 +2371,20 @@ function renderKpi(){
   const KI={MITRA:'users',ALL:'layers',CLOSE:'circle-check',OPEN:'hourglass',CANCEL:'ban',OVER:'triangle-alert',SLA:'shield-check',AVG:'timer'};
   const card=(key,label,val,sub,cls,link,chip)=>`<button class="k8 ${cls}" data-k="${key}"><span class="top"><span class="l">${label}</span><span class="ico">${ic(KI[key])}</span></span><span class="n">${val}${chip?`<em class="chip">${chip}</em>`:''}</span><span class="s">${sub}</span><span class="go">${link?'Lihat detail →':'&nbsp;'}</span></button>`;
   $('kpiGrid').innerHTML=
-    card('MITRA','Jumlah Mitra',nf(mitraN),'Mitra unik','c-blue',true)+
-    card('ALL','Total WO',nf(tot),M?'Sumber: Metabase':(DEDUP?'WO unik':'Semua baris · = Metabase'),'',true)+
+    card('MITRA','Jumlah Mitra',nf(mitraN),'Mitra aktif','c-blue',true)+
+    card('ALL','Total WO',nf(tot),M?'Sumber: Metabase':'Seluruh WO','',true)+
     card('CLOSE','WO CLOSE',nf(close),'dari total WO','c-green',true,pct(close,tot))+
     card('OPEN','WO OPEN',nf(open),'belum selesai','c-red',true,pct(open,tot))+
     card('CANCEL','WO CANCEL',nf(cancel),'dari total WO','c-gray',true,pct(cancel,tot))+
-    card('OVER','WO OVER SLA',nf(M?M.over:over.length),'OPEN '+nf(oo)+' · CLOSE '+nf(oc)+(ox?' · Cancel '+nf(ox):''),'c-orange',true,pct(M?M.over:over.length,tot))+
-    card('SLA','WO SLA',nf(ok),'dalam SLA (kolom H)','c-blue',true,pct(ok,tot))+
-    card('AVG','Rata-rata SLA',avg==null?'–':avg.toFixed(1).replace('.',',')+'<small> jam</small>',avg==null?'Kolom A / K belum terbaca':'Created → Completed · '+nf(durs.length)+' WO CLOSE','c-blue',false);
+    card('OVER','WO Over SLA',nf(M?M.over:over.length),'OPEN '+nf(oo)+' · CLOSE '+nf(oc)+(ox?' · Cancel '+nf(ox):''),'c-orange',true,pct(M?M.over:over.length,tot))+
+    card('SLA','WO Dalam SLA',nf(ok),'sesuai batas SLA','c-blue',true,pct(ok,tot))+
+    card('AVG','Rata-rata SLA',avg==null?'–':avg.toFixed(1).replace('.',',')+'<small> jam</small>',avg==null?'Data waktu belum tersedia':'Dari '+nf(durs.length)+' WO CLOSE','c-blue',false);
   $('kpiGrid').querySelectorAll('.k8').forEach(b=>b.addEventListener('click',()=>{
     const k=b.dataset.k;
     if(k==='MITRA'){ goTo('mitraSec'); return; } if(k==='AVG'){ showView('detail'); return; }
     toTable(k==='ALL'?{}:k==='OVER'?{sla:'OVER'}:k==='SLA'?{sla:'OK'}:{status:k});
   }));
-  $('strip').innerHTML='<span><b>Cakupan:</b> '+esc(scopeText())+(M?' · <b>Angka KPI dari Metabase</b>':'')+'. Klik kartu atau grafik untuk membuka daftar WO. Over SLA adalah indikator, bukan status. Ubah cakupan lewat ikon filter di kanan atas.</span>';
+  $('strip').innerHTML='<span><b>Cakupan data:</b> '+esc(scopeText())+(M?' (angka KPI dari Metabase)':'')+'. Over SLA merupakan indikator, bukan status WO.</span>';
 }
 function destroy(k){ if(charts[k]){ charts[k].destroy(); charts[k]=null; } }
 function hexA(h,a){ const n=parseInt(h.slice(1),16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; }
@@ -2415,7 +2413,7 @@ function renderStatus(){
   $('legend').querySelectorAll('.lg').forEach(b=>b.addEventListener('click',()=>toTable({status:b.dataset.k})));
   $('openBreak').innerHTML='';
   const over=base.filter(r=>r.sla==='OVER'), oo=over.filter(isOpen).length;
-  $('overNote').innerHTML=tot?`<b>Over SLA (indikator): ${nf(over.length)} WO</b> (${pct(over.length,tot)}). Dari jumlah itu ${nf(oo)} masih OPEN. WO yang sama tetap dihitung sebagai OPEN, CLOSE, atau CANCEL.`:'';
+  $('overNote').innerHTML=tot?`<b>Over SLA: ${nf(over.length)} WO</b> (${pct(over.length,tot)}), ${nf(oo)} di antaranya masih OPEN. WO tersebut tetap tercatat sesuai statusnya (OPEN, CLOSE, atau CANCEL).`:'';
   emptyChart('donutBox','chDonut','Belum ada data.',!tot);
   if(!chartBase()) return; destroy('donut'); if(!tot) return;
   charts.donut=new Chart($('chDonut'),{ type:'doughnut',
@@ -2425,7 +2423,7 @@ function renderStatus(){
 }
 
 /* ---------- WO harian ---------- */
-let DC={range:14,date:'',page:1}, DAILY_RANGE=14; const HARI=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+let DC={range:14,date:'',page:1}, DAILY_RANGE=14, DAILY_VIEW=(()=>{try{return localStorage.getItem('starlite_daily_view')||'chart';}catch(e){return 'chart';}})(); const HARI=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
 const barLabels={ id:'barLabels', afterDatasetsDraw(chart){
   const ctx=chart.ctx; ctx.save(); ctx.font="700 10.5px Inter, sans-serif"; ctx.textAlign='center'; ctx.textBaseline='bottom';
   chart.data.datasets.forEach((ds,di)=>{ const meta=chart.getDatasetMeta(di); if(meta.hidden) return; ctx.fillStyle=ds.backgroundColor;
@@ -2441,11 +2439,24 @@ function renderDaily(){
   const get=(k,f)=>(cnt[k]&&cnt[k][f])||0, sum=f=>days.reduce((s,k)=>s+get(k,f),0);
   const allDays=days.slice(); const sh=DAILY_RANGE>0?allDays.slice(-DAILY_RANGE):allDays; days.length=0; sh.forEach(d=>days.push(d));
   document.querySelectorAll('#dailyRange button').forEach(b=>b.classList.toggle('on',+b.dataset.n===DAILY_RANGE));
-  $('dailySub').textContent=(MITRA_SEL?MITRA_SEL+' · ':'')+`${days.length} hari terakhir · klik titik untuk melihat WO CLOSE hari itu`;
+  $('dailySub').textContent=(MITRA_SEL?MITRA_SEL+' · ':'')+`${days.length} hari terakhir`;
+  const avgD=v=>{ const a=v/Math.max(1,days.length); return a>=10?nf(Math.round(a)):a.toFixed(1).replace('.',','); };
   { const tc=sum('c'), to=sum('o'), tx=sum('x'), best=days.reduce((b,k)=>get(k,'c')>get(b,'c')?k:b,days[0]||'');
-    $('dailyStats').innerHTML=[['CLOSE',nf(tc),'dg'],['Rata-rata / hari',nf(Math.round(tc/Math.max(1,days.length))),''],['OPEN baru',nf(to),'db'],['CANCEL',nf(tx),'dr'],['CLOSE tertinggi',best&&get(best,'c')?nf(get(best,'c'))+'<small> · '+esc(fmtDate(new Date(best)))+'</small>':'–','']]
+    $('dailyStats').innerHTML=[['CLOSE',nf(tc)+'<small> · '+avgD(tc)+'/hari</small>','dg'],['OPEN baru',nf(to)+'<small> · '+avgD(to)+'/hari</small>','db'],['CANCEL',nf(tx)+'<small> · '+avgD(tx)+'/hari</small>','dr'],['Total WO',nf(tc+to+tx)+'<small> · '+avgD(tc+to+tx)+'/hari</small>',''],['CLOSE tertinggi',best&&get(best,'c')?nf(get(best,'c'))+'<small> · '+esc(fmtDate(new Date(best)))+'</small>':'–','']]
       .map(([l,v,c])=>`<div class="ds ${c}"><span>${l}</span><b>${v}</b></div>`).join(''); }
-  $('dailyNote').innerHTML='WO CLOSE dihitung per tanggal <b>Visit Completed Time (K)</b>. WO OPEN dan CANCEL dihitung per tanggal WO dibuat. Sumbu kiri = WO CLOSE, sumbu kanan = WO OPEN & CANCEL. Klik titik grafik untuk membuka daftar WO CLOSE pada tanggal itu di menu Detail WO Visit.';
+  $('dailyNote').innerHTML='Keterangan: WO CLOSE dihitung berdasarkan tanggal <b>Visit Completed Time</b>, sedangkan WO OPEN dan CANCEL berdasarkan tanggal WO dibuat.';
+  const isTbl=DAILY_VIEW==='table';
+  document.querySelectorAll('#dailyView button').forEach(b=>b.classList.toggle('on',b.dataset.v===DAILY_VIEW));
+  $('dailyScroll').style.display=isTbl?'none':''; $('dailyTbl').style.display=isTbl?'':'none';
+  $('dailySub').textContent=(MITRA_SEL?MITRA_SEL+' · ':'')+`${days.length} hari terakhir`;
+  { const tb=days.slice().reverse().map(k=>{ const c=get(k,'c'),o=get(k,'o'),x=get(k,'x'),t=c+o+x; const d=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10)); const n=(v,col)=>v?`<td class="num" style="color:${col};font-weight:700">${nf(v)}</td>`:'<td class="num zero">0</td>';
+      return `<tr data-d="${k}"${k===todayK?' class="sel"':''}><td class="nw">${HARI[d.getDay()]}, ${fmtDate(d)}${k===todayK?' <span class="b b-ok">Hari ini</span>':''}</td>${n(c,'var(--green-ink)')}${n(o,'var(--blue)')}${n(x,'var(--red-ink)')}<td class="num"><b>${nf(t)}</b></td><td class="num">${t?pct(c,t):'–'}</td></tr>`; }).join('');
+    const tc=sum('c'), to=sum('o'), tx=sum('x'), tt=tc+to+tx;
+    $('dailyTbl').innerHTML=`<table><thead><tr><th>Tanggal</th><th class="num">CLOSE</th><th class="num">OPEN baru</th><th class="num">CANCEL</th><th class="num">Total</th><th class="num">% CLOSE</th></tr></thead><tbody>${tb||'<tr><td colspan="6"><div class="empty">Belum ada data tanggal.</div></td></tr>'}</tbody>
+      <tfoot><tr><td>Total ${nf(days.length)} hari</td><td class="num">${nf(tc)}</td><td class="num">${nf(to)}</td><td class="num">${nf(tx)}</td><td class="num">${nf(tt)}</td><td class="num">${tt?pct(tc,tt):'–'}</td></tr>
+      <tr><td>Rata-rata / hari</td><td class="num">${avgD(tc)}</td><td class="num">${avgD(to)}</td><td class="num">${avgD(tx)}</td><td class="num">${avgD(tt)}</td><td></td></tr></tfoot></table>`;
+    $('dailyTbl').querySelectorAll('tr[data-d]').forEach(tr=>tr.addEventListener('click',()=>toTable({closeDay:tr.dataset.d}))); }
+  if(isTbl){ destroy('daily'); return; }
   emptyChart('dailyBox','chDaily','Belum ada data tanggal.',!days.length);
   if(!chartBase()) return; destroy('daily'); if(!days.length) return;
   // v21: grafik garis + area gradasi. CLOSE di sumbu kiri; OPEN & CANCEL (angkanya kecil) di sumbu kanan agar tetap terlihat.
@@ -2472,9 +2483,6 @@ function renderDaily(){
         y2:{position:'right',beginAtZero:true,grace:'25%',grid:{display:false},ticks:{precision:0},title:{display:true,text:'WO OPEN / CANCEL',color:C_OPEN,font:{weight:600}}} },
       onClick:(e,els)=>{ if(els.length) toTable({closeDay:days[els[0].index]}); } } });
   wrap.scrollLeft=wrap.scrollWidth;
-  const tb=days.slice().reverse().map(k=>{ const c=get(k,'c'),o=get(k,'o'),x=get(k,'x'); const d=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10)); return `<tr data-d="${k}"${k===todayK?' class="sel"':''}><td class="nw">${HARI[d.getDay()]}, ${fmtDate(d)}${k===todayK?' <span class="b b-ok">Hari ini</span>':''}</td><td class="num" style="color:var(--green-ink);font-weight:700">${nf(c)}</td><td class="num" style="color:var(--blue);font-weight:700">${nf(o)}</td><td class="num" style="color:var(--red-ink);font-weight:700">${nf(x)}</td><td class="num"><b>${nf(c+o+x)}</b></td></tr>`; }).join('');
-  $('dailyTbl').innerHTML=`<table><thead><tr><th>Tanggal</th><th class="num">CLOSE</th><th class="num">OPEN</th><th class="num">CANCEL</th><th class="num">Total</th></tr></thead><tbody>${tb}</tbody></table>`;
-  $('dailyTbl').querySelectorAll('tr[data-d]').forEach(tr=>tr.addEventListener('click',()=>toTable({closeDay:tr.dataset.d})));
 }
 function dcRows(){ return ALL_ROWS.filter(r=>r.st==='SELESAI'&&compDay(r)===DC.date).sort((a,b)=>(b.comp?+b.comp:0)-(a.comp?+a.comp:0)); }
 function renderDailyClose(){
@@ -2517,7 +2525,7 @@ function renderRegion(){
       scales:{x:{stacked:true,beginAtZero:true,grid:{color:GRID},ticks:{precision:0}},y:{stacked:true,grid:{display:false},ticks:{callback(v){ return shortLbl(this.getLabelForValue(v),isMob()?16:30); }}}},
       onClick:(e,els)=>{ if(els.length) toTable({region:names[els[0].index]}); } } });
   const p=document.querySelector('#regSec .reg-sub');
-  if(p) p.textContent=MASTER?'Wilayah dari sheet MasterStasiun: JABO = DKI, Banten & Jawa Barat di barat Stasiun Lemah Abang · JABAR = mulai Lemah Abang ke timur. Klik batang untuk melihat daftar WO.':'Menunggu sheet MasterStasiun (jalankan isiMasterStasiun di Apps Script). Sementara ditampilkan per stasiun.';
+  if(p) p.textContent=MASTER?'Pembagian wilayah mengacu pada sheet MasterStasiun. JABO: DKI, Banten, dan Jawa Barat bagian barat Stasiun Lemah Abang. JABAR: Lemah Abang ke arah timur.':'Data MasterStasiun belum tersedia, sehingga ditampilkan per stasiun.';
 }
 function renderSla(){
   const rows=dRows(), tot=rows.length, n={OVER:0,OK:0,NA:0}; rows.forEach(r=>n[r.sla]++);
@@ -2535,7 +2543,7 @@ function renderRcaExtra(){
   rows.forEach(r=>{ const k=r.review?REVIEW:r.rca; by[k]=(by[k]||0)+1; });
   const names=Object.keys(by).sort((a,b)=>by[b]-by[a]);
   const real=names.filter(k=>k!==REVIEW);
-  $('rcaTop3').innerHTML=real.slice(0,3).map((k,i)=>`<button class="top-card" data-r="${esc(k)}"><div class="rk">PENYEBAB #${i+1}</div><div class="nm">${esc(k)}</div><div class="vl">${nf(by[k])}<small>WO · ${pct(by[k],tot)}</small></div></button>`).join('')||'<div class="count">Belum ada RCA terklasifikasi pada filter ini.</div>';
+  $('rcaTop3').innerHTML=real.slice(0,3).map((k,i)=>`<button class="top-card" data-r="${esc(k)}"><div class="rk">PENYEBAB KE-${i+1}</div><div class="nm">${esc(k)}</div><div class="vl">${nf(by[k])}<small>WO · ${pct(by[k],tot)}</small></div></button>`).join('')||'';
   $('rcaTop3').querySelectorAll('.top-card').forEach(b=>b.addEventListener('click',()=>selectRca(b.dataset.r)));
   // pie
   emptyChart('rcaPieBox','chRcaPie','Belum ada WO pada filter ini.',!tot);
@@ -2568,7 +2576,8 @@ function renderRca(){
   rows.forEach(r=>{ const k=r.review?REVIEW:r.rca; by[k]=(by[k]||0)+1; });
   const names=Object.keys(by).sort((a,b)=>by[b]-by[a]||a.localeCompare(b));
   const ok=rows.filter(r=>!r.review).length;
-  $('rcaSub').textContent=RCA_KIND==='OPEN'?`Kenapa WO masih OPEN (${nf(tot)} WO pada filter ini${RCA_SRC?' · '+RCA_SRC:''}${RCA_SLA?' · '+(RCA_SLA==='OVER'?'Over SLA':'Dalam SLA'):''}). Jika ada catatan manual, catatan itu yang dipakai sebagai RCA. Jika belum, otomatis dari kolom AF/AV/AW lalu status WO (Assign, Distribusi, Dikerjakan, Rescheduled). Persentase terhadap WO OPEN.`:`RCA ${KL} (${nf(tot)} WO pada filter ini${RCA_SRC?' · '+RCA_SRC:''}${RCA_SLA?' · '+(RCA_SLA==='OVER'?'Over SLA':'Dalam SLA'):''}): ${nf(ok)} terklasifikasi dari kolom AV, AW, AF · ${nf(tot-ok)} perlu review. RCA tersusun dari komponen + kondisi, penyebab, dan tindakan. Persentase terhadap ${KL}.`;
+  { const fl=(RCA_SRC?', '+RCA_SRC:'')+(RCA_SLA?', '+(RCA_SLA==='OVER'?'Over SLA':'Dalam SLA'):'');
+    $('rcaSub').textContent=RCA_KIND==='OPEN'?`Penyebab WO masih OPEN (${nf(tot)} WO${fl}). RCA mengacu pada catatan manual bila tersedia; jika belum, ditentukan dari kolom AF, AV, AW dan status WO. Persentase terhadap total WO OPEN.`:`RCA ${KL} (${nf(tot)} WO${fl}): ${nf(ok)} WO sudah terklasifikasi dan ${nf(tot-ok)} WO perlu ditinjau. Persentase terhadap total ${KL}.`; }
   // A. diagram
   const top=names.slice(0,12), short=s=>s.length>44?s.slice(0,43)+'…':s;
   emptyChart('rcaBox','chRca','Belum ada '+KL+' pada filter ini, sehingga RCA belum dapat dikelompokkan.',!tot);
@@ -2591,7 +2600,7 @@ function renderRca(){
   $('rcaBody').querySelectorAll('tr[data-r]').forEach(tr=>tr.addEventListener('click',()=>selectRca(tr.dataset.r)));
   // C. drill-down
   const dr=$('rcaDrill');
-  if(!RCA_SEL){ dr.innerHTML=`<div class="count">Pilih kategori RCA pada diagram atau tabel rekap untuk melihat daftar WO-nya.</div>`; }
+  if(!RCA_SEL){ dr.innerHTML=`<div class="count">Pilih kategori RCA untuk menampilkan daftar WO.</div>`; }
   else{
     const list=dRows().filter(r=>rcaKindOk(r)&&(r.review?REVIEW:r.rca)===RCA_SEL);
     dr.innerHTML=`<div class="drill-head"><b>Detail RCA per WO — ${esc(RCA_SEL)} (${nf(list.length)} WO)</b><div class="ctrl"><button class="btn btn-sm" id="drillTable">Lihat di tabel &amp; ekspor</button><button class="btn btn-sm" id="drillClose">Tutup</button></div></div>
@@ -2622,26 +2631,14 @@ function renderMitra(){
   $('bandMode').value=BAND.mode; $('bandLow').value=t.lo; $('bandMid').value=t.mid;
   $('bandLow').disabled=$('bandMid').disabled=BAND.mode==='auto';
   const cntB=[0,0,0,0]; names.forEach(k=>cntB[bandOf(by[k].open,t)]++);
-  const desc=['0 WO OPEN',`1–${t.lo} WO OPEN`,t.mid>t.lo?`${t.lo+1}–${t.mid} WO OPEN`:'(tidak ada rentang)',`> ${t.mid} WO OPEN`];
-  $('bandChips').innerHTML=BANDS.map(([k,l,c],i)=>`<span class="chip ${c}">${l} · ${desc[i]} · ${nf(cntB[i])} mitra</span>`).join('');
-  $('mitraSub').textContent=`Semua ${nf(names.length)} mitra · ${nf(totOpen)} WO OPEN (WO unik) · ${nf(totOver)} di antaranya Over SLA · ${BAND.mode==='auto'?'batas kelompok otomatis dari distribusi data':'batas kelompok manual'}`;
-  emptyChart('mitraBox','chMitra','Tidak ada data mitra pada filter ini.',!names.length);
-  $('mitraBody').innerHTML=names.length?names.map((k,i)=>{ const m=by[k], b=BANDS[bandOf(m.open,t)];
-    return `<tr data-m="${esc(k)}"><td>${i+1}</td><td>${esc(k)}</td><td class="num">${nf(m.open)}</td><td class="num">${pct(m.open,totOpen)}</td><td class="num">${nf(m.over)}</td><td><span class="chip ${b[2]}" style="padding:2px 9px">${b[1]}</span></td></tr>`; }).join(''):`<tr><td colspan="6"><div class="empty">Tidak ada data.</div></td></tr>`;
-  $('mitraFoot').innerHTML=`<tr><td colspan="2"><b>Total</b></td><td class="num"><b>${nf(totOpen)}</b></td><td class="num"><b>${totOpen?'100%':'0%'}</b></td><td class="num"><b>${nf(totOver)}</b></td><td></td></tr>`;
+  const desc=['',`1–${t.lo} WO OPEN`,t.mid>t.lo?`${t.lo+1}–${t.mid} WO OPEN`:'(tidak ada rentang)',`> ${t.mid} WO OPEN`];
+  $('bandChips').innerHTML=BANDS.slice(1).map(([k,l,c],j)=>{ const i=j+1; return `<span class="chip ${c}">${l}: ${desc[i]} (${nf(cntB[i])} mitra)</span>`; }).join('');
+  $('mitraSub').textContent=`${nf(names.filter(k=>by[k].open>0).length)} mitra memiliki WO OPEN, total ${nf(totOpen)} WO dengan ${nf(totOver)} WO Over SLA`;
+  const shown=names.filter(k=>by[k].open>0);
+  $('mitraBody').innerHTML=shown.length?shown.map((k,i)=>{ const m=by[k], b=BANDS[bandOf(m.open,t)];
+    return `<tr data-m="${esc(k)}"><td>${i+1}</td><td>${esc(k)}</td><td class="num"><b>${nf(m.open)}</b></td><td class="num" style="color:var(--red-ink);font-weight:700">${nf(m.over)}</td><td class="num">${pct(m.over,m.open)}</td><td class="num">${pct(m.open,totOpen)}</td><td><span class="chip ${b[2]}" style="padding:2px 9px">${b[1]}</span></td></tr>`; }).join(''):`<tr><td colspan="7"><div class="empty">Tidak ada WO OPEN pada filter ini.</div></td></tr>`;
+  $('mitraFoot').innerHTML=`<tr><td colspan="2"><b>Total ${nf(shown.length)} mitra</b></td><td class="num"><b>${nf(totOpen)}</b></td><td class="num"><b>${nf(totOver)}</b></td><td class="num"><b>${pct(totOver,totOpen)}</b></td><td class="num"><b>${totOpen?'100%':'0%'}</b></td><td></td></tr>`;
   $('mitraBody').querySelectorAll('tr[data-m]').forEach(tr=>tr.addEventListener('click',()=>toTable({mitra:tr.dataset.m})));
-  if(!chartBase()) return; destroy('mitra'); if(!names.length) return;
-  const top=names;
-  $('mitraBox').style.height=Math.max(340,top.length*24+80)+'px';
-  emptyChart('mitraBox','chMitra','',false);
-  charts.mitra=new Chart($('chMitra'),{ type:'bar',
-    data:{ labels:top, datasets:[
-      {label:'WO OPEN (belum Over SLA)',data:top.map(k=>by[k].open-by[k].over),backgroundColor:C_OPEN,stack:'s'},
-      {label:'WO OPEN Over SLA',data:top.map(k=>by[k].over),backgroundColor:C_CANCEL,stack:'s'} ] },
-    options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
-      plugins:{ totalLabels:{on:true}, legend:{position:'top',labels:{boxWidth:10,boxHeight:10}}, tooltip:{callbacks:{footer:it=>{ const k=top[it[0].dataIndex]; return 'Total OPEN: '+nf(by[k].open)+' ('+pct(by[k].open,totOpen)+')'; }}} },
-      scales:{ x:{stacked:true,beginAtZero:true,position:'top',grid:{color:GRID},ticks:{precision:0}}, y:{stacked:true,grid:{display:false},ticks:{autoSkip:false,font:{size:10.5},callback(v){ return shortLbl(this.getLabelForValue(v),isMob()?20:34); }}} },
-      layout:{padding:{right:isMob()?30:52}}, onClick:(e,els)=>{ if(els.length) toTable({mitra:top[els[0].index]}); } } });
 }
 
 
@@ -3074,7 +3071,7 @@ let PASANG=null;
 if('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 
 /* v23.2: cek versi baru (tanpa hapus aplikasi). Saat rilis: naikkan APP_VERSI di sini DAN di version.json. */
-const APP_VERSI='28.2';
+const APP_VERSI='28.3';
 let VERSI_BARU='';
 async function cekVersi(){
   if(!/^https?:/.test(location.protocol)) return;
@@ -3161,6 +3158,7 @@ document.querySelectorAll('#rcaKind button').forEach(b=>b.addEventListener('clic
 document.querySelectorAll('#rcaSrc button').forEach(b=>b.addEventListener('click',()=>{ RCA_SRC=b.dataset.k; RCA_SEL=''; renderRca(); renderRcaExtra(); refreshIcons(); }));
 document.querySelectorAll('#rcaSla button').forEach(b=>b.addEventListener('click',()=>{ RCA_SLA=b.dataset.k; RCA_SEL=''; renderRca(); renderRcaExtra(); refreshIcons(); }));
 document.querySelectorAll('#dailyRange button').forEach(b=>b.addEventListener('click',()=>{ DAILY_RANGE=+b.dataset.n; renderDaily(); }));
+document.querySelectorAll('#dailyView button').forEach(b=>b.addEventListener('click',()=>{ DAILY_VIEW=b.dataset.v; try{localStorage.setItem('starlite_daily_view',DAILY_VIEW);}catch(e){} renderDaily(); }));
 $('rcaSort').addEventListener('change',e=>{ RCA_SORT=e.target.value; renderRca(); });
 $('rcaAllBtn').addEventListener('click',()=>{ RCA_ALL=!RCA_ALL; renderRca(); });
 ['bandMode','bandLow','bandMid'].forEach(id=>$(id).addEventListener('change',()=>{ BAND.mode=$('bandMode').value; if(BAND.mode==='manual'){ BAND.low=+$('bandLow').value||10; BAND.mid=+$('bandMid').value||25; } try{ localStorage.setItem('starlite_wo_band_v1',JSON.stringify(BAND)); }catch(e){} renderMitra(); }));
