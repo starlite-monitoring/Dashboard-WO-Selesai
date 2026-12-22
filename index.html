@@ -466,6 +466,40 @@ th.sortable{cursor:pointer;} .rtable-wrap th.sortable:hover{color:var(--blue);}
 .hero-src{display:inline-flex;gap:6px;margin-left:10px;vertical-align:middle;text-transform:none;letter-spacing:0}.hero-src span{font:600 11px Inter,sans-serif;padding:2px 9px;border-radius:999px;color:#fff}.hero-src .hs-a{background:#7C3AED}.hero-src .hs-m{background:#2556D9}.hero-src b{font-weight:800}
 #rcaFilt label{font:600 12px Inter,sans-serif;color:var(--mute)}
 .fu-stn{display:flex;align-items:center;gap:8px;margin:14px 18px 0}.fu-stn[hidden]{display:none}.fu-stn label{font:600 12px Inter,sans-serif;color:var(--mute);white-space:nowrap}.fu-stn select{flex:1;min-width:0;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font:500 13px Inter,sans-serif}
+.sum-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:18px;box-shadow:0 1px 2px rgba(14,42,71,.05),0 8px 22px -16px rgba(14,42,71,.25);}
+.sum-card .hero{margin-bottom:12px;}
+.sum-card .k8{box-shadow:none;}
+.sum-card .strip{margin:10px 4px 0;font-size:12px;}
+.src-bar{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card-2,var(--card));}
+.src-t{font-size:12.5px;font-weight:600;color:var(--ink-2,var(--mute));}
+.src-bar-line{display:flex;height:8px;border-radius:8px;overflow:hidden;background:var(--line);}
+.src-bar-line i{display:block;height:100%;}
+.src-cards{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.src-c{display:flex;flex-direction:column;gap:2px;text-align:left;cursor:pointer;background:none;border:0;border-left:3px solid var(--c);padding:2px 0 2px 10px;color:inherit;font:inherit;}
+.src-c:hover .sc-n{color:var(--c);}
+.sc-h{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--mute);}
+.sc-h i{width:8px;height:8px;border-radius:50%;background:var(--c);}
+.sc-n{font-size:22px;font-weight:800;color:var(--navy);display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums;}
+.sc-n em{font-style:normal;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c);}
+.sc-d{font-size:12px;color:var(--mute);}
+@media(max-width:640px){.src-cards{grid-template-columns:1fr;}.sum-card{padding:10px;}}
+.rca-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:8px;vertical-align:baseline;flex:none;}
+#rcaBody td,#rcaFoot td{font-size:13px;}
+#rcaBox{height:520px;}
+body[data-view=tim] .mitra-top{display:flex;}
+.fu-sum.tm-sum{grid-template-columns:repeat(6,minmax(0,1fr));} @media(max-width:1100px){.fu-sum.tm-sum{grid-template-columns:repeat(3,minmax(0,1fr));}} @media(max-width:640px){.fu-sum.tm-sum{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.tm-s{font-size:12px;color:var(--mute);margin-top:2px;}
+.tm-tbl th.sortable{cursor:pointer;user-select:none;white-space:nowrap;} .tm-tbl th.sortable:hover{color:var(--blue);}
+.tm-tbl tr.tm-row{cursor:pointer;} .tm-tbl tr.tm-row:hover td,.tm-tbl tr.tm-row.sel td{background:var(--blue-soft,#EEF4FF);}
+.tm-tbl td{font-size:13px;} .tm-mt{max-width:260px;color:var(--mute);font-size:12px!important;}
+.tm-pc{display:inline-block;min-width:58px;padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px;text-align:center;}
+.tm-g{background:#DDF5E8;color:#14785A;} .tm-m{background:#FFF1D6;color:#B45309;} .tm-r{background:#FDE2E2;color:#C81E1E;}
+.tm-det>td{background:var(--card-2,#F7F9FC);padding:10px 14px!important;} .tm-det table{width:100%;} .tm-det th,.tm-det td{font-size:12.5px;padding:6px 8px;text-align:left;}
+.pdf-nav{margin-top:10px;border-top:1px solid var(--line);}
+.pdf-kop{display:none;}
+body.pdf-mode .pdf-kop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 4px 12px;margin-bottom:12px;border-bottom:2px solid #2556D9;font-size:13px;color:var(--mute);} body.pdf-mode .pdf-kop b{font-size:17px;color:var(--navy);}
+body.pdf-mode .view.show{animation:none!important;} body.pdf-mode .view.show *{animation:none!important;transition:none!important;}
+@media print{ .sidebar,.topbar,.scrim,#toast,.ptabs,.no-print,#errBanner{display:none!important;} .app,.main,.content{margin:0!important;padding:0!important;display:block!important;} .card,.k8,tr{break-inside:avoid;} }
 .seg button.on{background:var(--card);color:var(--blue);box-shadow:0 1px 3px rgba(15,23,42,.15);}
 .scope-wrap{position:relative;} .scope-pop{display:none;position:absolute;right:0;top:46px;width:360px;max-width:92vw;max-height:78vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 48px rgba(15,23,42,.28);padding:16px;z-index:60;}
 .scope-pop.show{display:block;} .scope-pop h3{margin:0 0 4px;font-size:15px;} .scope-pop .sm{font-size:12px;color:var(--mute);margin-bottom:10px;line-height:1.45;}
@@ -487,7 +521,7 @@ th.sortable{cursor:pointer;} .rtable-wrap th.sortable:hover{color:var(--blue);}
 .mb-c .d{font-weight:700;} .mb-c .d.ok{color:var(--green-ink);} .mb-c .d.bad{color:var(--red-ink);}
 .fu-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;} .fu-tools input[type=search],.fu-tools select{padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);font:500 13px Inter,sans-serif;min-width:200px;}
 .fu-tools label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink-2);}
-.fu-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px;} .fu-sum .c{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;box-shadow:var(--shadow);} .fu-sum .l{font-size:11px;font-weight:700;color:var(--mute);text-transform:uppercase;} .fu-sum .n{font-size:24px;font-weight:800;}
+.fu-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px;} .fu-sum .c{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;box-shadow:var(--shadow);} .fu-sum .l{font-size:11px;font-weight:700;color:var(--mute);text-transform:uppercase;} .fu-sum .n{font-size:24px;font-weight:800;}
 details.fu{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:10px;box-shadow:var(--shadow);} details.fu>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:12px 14px;flex-wrap:wrap;} details.fu>summary::-webkit-details-marker{display:none;}
 .fu-av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;flex:none;} .fu-nm{flex:1;min-width:180px;} .fu-nm b{display:block;font-size:15px;} .fu-nm small{color:var(--mute);font-size:12px;}
 .fu-st{display:flex;gap:16px;} .fu-st div{text-align:center;} .fu-st small{display:block;font-size:10px;font-weight:700;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;} .fu-st b{font-size:18px;} .fu-st b.u{color:var(--red);}
@@ -668,8 +702,7 @@ html,body{overscroll-behavior-y:contain;}
 .dgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:stretch;}
 .dgrid>.card{margin:0;min-width:0;}
 .dgrid .g-7{grid-column:span 7;} .dgrid .g-5{grid-column:span 5;}
-#dailyChartSec .seg{margin:0!important;} .d-ctrl{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:4px 0 10px;}
-#dailyTbl table tbody tr{cursor:pointer;} #dailyTbl tfoot td,#mitraSec tfoot td{padding:10px 12px;} #dailyTbl tfoot td{background:var(--card-2);font-weight:700;border-top:2px solid var(--line);} #dailyTbl .zero{color:var(--mute);font-weight:500!important;} #dailyChartSec .hint-scroll{display:none;}
+#dailyChartSec .seg{margin:0 0 8px!important;} #dailyChartSec .hint-scroll{display:none;}
 .d-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--card-2);overflow:hidden;}
 .ds{padding:10px 14px;display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line);min-width:0;}
 .ds:first-child{border-left:0;}
@@ -929,6 +962,7 @@ html{scroll-behavior:smooth;}
         <div class="today-chip" id="todayChip"><span class="pulse"></span><div><b>CLOSE hari ini</b><span id="todayClose">0</span></div></div>
         <div class="upd"><span class="dot" id="statusDot"></span><div><b>Data update</b><span id="updateText">Memuat…</span></div></div>
         <button class="icon-btn" id="refreshBtn" title="Muat ulang data" aria-label="Muat ulang data"><i data-lucide="refresh-cw"></i></button>
+        <button class="icon-btn" id="pdfBtn" title="Unduh PDF halaman ini" aria-label="Unduh PDF"><i data-lucide="file-text"></i></button>
         <div class="scope-wrap"><button class="icon-btn" id="scopeBtn" title="Cakupan data (tanggal WO &amp; jenis pekerjaan)" aria-label="Cakupan data"><i data-lucide="list-filter"></i></button><div class="scope-pop" id="scopePop"></div></div>
         
         <div class="bell-wrap"><button class="icon-btn" id="bellBtn" title="Notifikasi WO Release dan Over SLA" aria-label="Notifikasi" aria-expanded="false"><i data-lucide="bell"></i><span class="badge-dot hidden" id="bellBadge">0</span></button><div class="notif-pop" id="notifPop" role="dialog" aria-label="Notifikasi WO"></div></div>
@@ -947,22 +981,24 @@ html{scroll-behavior:smooth;}
     <main class="content">
       <div class="banner err" id="errBanner"></div>
       <div class="view show" id="v-dashboard">
+      <div class="sum-card" id="sumCard">
       <section class="hero" id="hero" aria-label="Ringkasan"></section>
       <section class="kpi8" id="kpiGrid" aria-label="Statistik utama"></section>
+      <section class="src-bar" id="srcSec" style="display:none"></section>
       <div class="strip" id="strip"></div>
+      </div>
       <div class="mb-strip" id="mbStrip"></div>
-      <section class="card panel sec" id="srcSec" style="display:none"></section>
       <div class="dgrid sec">
       <section class="card panel g-12" id="dailyChartSec">
-        <div class="panel-head"><div><h2>Rekap WO Harian</h2><div class="sub" id="dailySub"></div></div><div class="hint-scroll" id="dailyHint">Geser ke kiri untuk tanggal sebelumnya</div></div>
-        <div class="d-ctrl"><div class="seg" id="dailyRange"><button data-n="7">7 hari</button><button data-n="14">14 hari</button><button data-n="30">30 hari</button><button data-n="0">Semua</button></div><div class="seg" id="dailyView"><button data-v="chart">Grafik</button><button data-v="table">Tabel</button></div></div>
+        <div class="panel-head"><div><h2>Rekap WO Harian</h2><div class="sub" id="dailySub"></div></div><div class="hint-scroll" id="dailyHint">↔ Geser untuk tanggal lain</div></div>
+        <div class="seg" id="dailyRange" style="margin:4px 0 10px"><button data-n="7">7 hari</button><button data-n="14">14 hari</button><button data-n="30">30 hari</button><button data-n="0">Semua</button></div>
         <div class="hscroll" id="dailyScroll"><div class="cbox tall" id="dailyBox"><canvas id="chDaily"></canvas></div></div>
         <div class="rtable-wrap tall-wrap" id="dailyTbl" style="display:none"></div>
         <div class="d-stats" id="dailyStats"></div>
         <div class="legend-note" id="dailyNote"></div>
       </section>
       <section class="card panel g-12" id="mixSec">
-        <div class="panel-head"><div><h2>Komposisi WO</h2><div class="sub">Berdasarkan status WO, status SLA, dan region</div></div></div>
+        <div class="panel-head"><div><h2>Komposisi WO</h2></div></div>
         <div class="mix-grid">
           <div class="mix-box" id="kompSec"><h3>Status WO</h3>
             <div class="donut-wrap"><div class="cbox" id="donutBox"><canvas id="chDonut"></canvas></div><div class="legend" id="legend"></div></div>
@@ -976,38 +1012,39 @@ html{scroll-behavior:smooth;}
         </div>
       </section>
       </div>
-      <section class="card panel sec umur-sec" id="umurSec" aria-label="Umur WO OPEN"></section>
-      <section class="card panel sec umur-sec" id="onuSec" aria-label="Status ONU pelanggan"></section>
 
       <section class="card panel sec" id="mitraSec">
         <div class="panel-head"><div><h2>Distribusi WO OPEN per Mitra</h2><div class="sub" id="mitraSub"></div></div>
           <div class="ctrl"><label for="bandMode">Kelompok beban</label>
-            <select id="bandMode"><option value="auto">Otomatis (dari distribusi)</option><option value="manual">Manual</option></select>
+            <select id="bandMode"><option value="auto">Otomatis</option><option value="manual">Manual</option></select>
             <label for="bandLow">Rendah ≤</label><input type="number" id="bandLow" min="1">
             <label for="bandMid">Sedang ≤</label><input type="number" id="bandMid" min="1"></div></div>
         <div class="chips" id="bandChips"></div>
-        <div class="rtable-wrap tall-wrap"><table><thead><tr><th>Rank</th><th>Mitra</th><th class="num">WO OPEN</th><th class="num">Over SLA</th><th class="num">% Over SLA</th><th class="num">Kontribusi</th><th>Beban</th></tr></thead><tbody id="mitraBody"></tbody><tfoot id="mitraFoot"></tfoot></table></div>
+        <div class="mitra-grid">
+          <div class="mitra-box"><div class="scroll-y"><div class="cbox" id="mitraBox"><canvas id="chMitra"></canvas></div></div></div>
+          <div class="mitra-box"><div class="rtable-wrap tall-wrap"><table><thead><tr><th>Rank</th><th>Mitra</th><th class="num">WO OPEN</th><th class="num">Kontribusi</th><th class="num">Over SLA</th><th>Beban</th></tr></thead><tbody id="mitraBody"></tbody><tfoot id="mitraFoot"></tfoot></table></div></div>
+        </div>
       </section>
 
       <div class="sec"><div class="rca-top3" id="rcaTop3"></div></div>
       <section class="card panel sec" id="rcaSec">
-        <div class="panel-head"><div><h2>Analisis Penyebab (RCA)</h2><div class="sub" id="rcaSub"></div></div><div class="seg" id="rcaKind"><button data-k="OPEN">WO OPEN</button><button data-k="SELESAI">WO CLOSE</button><button data-k="CANCEL">WO CANCEL</button></div></div>
+        <div class="panel-head"><div><h2>Analisis RCA</h2><div class="sub" id="rcaSub"></div></div><div class="seg" id="rcaKind"><button data-k="OPEN">WO OPEN</button><button data-k="SELESAI">WO CLOSE</button><button data-k="CANCEL">WO CANCEL</button></div></div>
         <div class="ctrl" id="rcaFilt" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px"><label>Sumber WO</label><div class="seg" id="rcaSrc"><button data-k="">Semua</button><button data-k="AIDC">AIDC</button><button data-k="Mekari / CS">Mekari / CS</button></div><label style="margin-left:6px">SLA</label><div class="seg" id="rcaSla"><button data-k="">Semua</button><button data-k="OVER">Over SLA</button><button data-k="IN">Dalam SLA</button></div></div>
         <div class="rca-grid">
-          <div class="rca-box"><h3>Diagram RCA Terbanyak</h3><div class="cbox tall" id="rcaBox"><canvas id="chRca"></canvas></div></div>
+          <div class="rca-box"><h3>RCA Terbanyak</h3><div class="cbox tall" id="rcaBox"><canvas id="chRca"></canvas></div></div>
           <div class="rca-box">
-            <div class="panel-head" style="margin-bottom:8px"><h3 style="margin:0">Rekapitulasi RCA</h3>
+            <div class="panel-head" style="margin-bottom:8px"><h3 style="margin:0">Daftar RCA</h3>
               <div class="ctrl"><label for="rcaSort">Urutkan</label><select id="rcaSort"><option value="desc">Jumlah terbesar</option><option value="asc">Jumlah terkecil</option></select>
-              <button class="btn btn-sm" id="rcaAllBtn">Lihat Semua RCA</button></div></div>
-            <div class="rtable-wrap"><table><thead><tr><th>Rank</th><th>Nama RCA</th><th class="num">Jumlah WO</th><th class="num">%</th><th>Validasi</th></tr></thead><tbody id="rcaBody"></tbody><tfoot id="rcaFoot"></tfoot></table></div>
+              <button class="btn btn-sm" id="rcaAllBtn">Semua RCA</button></div></div>
+            <div class="rtable-wrap"><table><thead><tr><th>No</th><th>RCA</th><th class="num">WO</th><th class="num">%</th><th>Status</th></tr></thead><tbody id="rcaBody"></tbody><tfoot id="rcaFoot"></tfoot></table></div>
           </div>
         </div>
         <div class="drill" id="rcaDrill"></div>
       </section>
 
       <section class="two two-eq sec">
-        <div class="card panel"><div class="panel-head"><div><h2>Komposisi RCA</h2><div class="sub">Proporsi penyebab per kategori</div></div></div><div class="cbox tall" id="rcaPieBox"><canvas id="chRcaPie"></canvas></div></div>
-        <div class="card panel"><div class="panel-head"><div><h2>RCA per Mitra</h2><div class="sub">10 mitra dengan jumlah WO terbanyak, dirinci per penyebab</div></div></div><div class="cbox tall" id="rcaMitraBox"><canvas id="chRcaMitra"></canvas></div></div>
+        <div class="card panel"><div class="panel-head"><div><h2>Komposisi Penyebab</h2><div class="sub" id="rcaPieSub"></div></div></div><div class="cbox tall" id="rcaPieBox"><canvas id="chRcaPie"></canvas></div></div>
+        <div class="card panel"><div class="panel-head"><div><h2>RCA Mitra</h2><div class="sub" id="rcaMitraSub"></div></div></div><div class="cbox tall" id="rcaMitraBox"><canvas id="chRcaMitra"></canvas></div></div>
       </section>
 
       
@@ -1141,7 +1178,7 @@ const GROUPS = {
   PROSES_GRP:['PROSES','MENUNGGU'], BELUM_GRP:['BELUM','JADWAL','DISTRIB'], TL_GRP:['GAGAL','ULANG'],
   OPEN_GRP:['BELUM','JADWAL','DISTRIB','PROSES','MENUNGGU','GAGAL','ULANG','LAINNYA']
 };
-const REVIEW = 'Perlu Review RCA';
+const REVIEW = 'Perlu Review';
 const SLA_L = { OVER:'Over SLA', OK:'Dalam SLA', NA:'Tidak ada data' };
 
 
@@ -1152,7 +1189,7 @@ const SLA_L = { OVER:'Over SLA', OK:'Dalam SLA', NA:'Tidak ada data' };
 let HEADERS=[], RAW=[], COLMAP={}, MAP_KEY='';
 let DATA_VER=0, ALL_ROWS=[], FILTERED=[], HIST={}, STATUS_COUNTS={}, SLA_COUNTS={}, DUP_ROWS=0, UNIQ_WO=0;
 let DEDUP=false; try{ const s=localStorage.getItem(LS_DEDUP); if(s!==null) DEDUP = s==='1'; }catch(e){}
-const F0 = { sumber:'', status:'all', sla:'', region:'', stasiun:'', rca:'', mitra:'', kategori:'', q:'', woFrom:'', woTo:'', vFrom:'', vTo:'', closeDay:'', umur:'', onu:'' };
+const F0 = { sumber:'', status:'all', sla:'', region:'', stasiun:'', rca:'', mitra:'', kategori:'', q:'', woFrom:'', woTo:'', vFrom:'', vTo:'', closeDay:'', umur:'' };
 let F = Object.assign({}, F0);
 let VIEW='dashboard', MITRA_SEL='';
 const FU_OPT=['Belum ditangani','Sudah dihubungi','Dijadwalkan ulang','Menunggu pelanggan','Eskalasi ke mitra','Butuh material / perangkat','Selesai, menunggu verifikasi'];
@@ -1175,7 +1212,7 @@ function ovFor(r){
   return OVR[r.id]||null;
 }
 function applyOvr(r){ r.rca=r.rca0; r.review=r.review0; r.why=r.why0; r.manual=false; const o=ovFor(r); r.ovr=o||null; if(o&&o.note&&korRca(o.note)&&r.st!=='SELESAI'&&r.st!=='CANCEL'){ r.rca=OX+korRca(o.note); r.review=false; r.manual=true; r.why='RCA diisi manual'; } if(o&&(r.st==='SELESAI'||r.st==='CANCEL')&&o.rca){ r.rca=o.rca; r.review=false; r.manual=true; r.why='RCA diisi manual'; } }
-const NAV=[['dashboard','layout-dashboard','Dashboard WO Visit'],['detail','clipboard-list','Detail WO Visit'],['kpi','trophy','KPI Mitra'],['followup','send','Follow Up Mitra'],['peta','map','Peta WO']]; // v22: Summary Weekly CS & Tutorial disembunyikan dari menu
+const NAV=[['dashboard','layout-dashboard','Dashboard WO Visit'],['detail','clipboard-list','Detail WO Visit'],['kpi','trophy','KPI Mitra'],['tim','users','Performa Tim'],['followup','send','Follow Up Mitra'],['peta','map','Peta WO']]; // v22: Summary Weekly CS & Tutorial disembunyikan dari menu
 const LS_SCOPE='starlite_scope_v3'; // v19: cakupan lama di browser direset ke cakupan Metabase
 let KAT_ANY=true, SCOPE={from:'2026-05-01',to:'2027-01-31',kat:null,tiket:''}, SCOPE_INFO={raw:0,after:0,kats:{},tikets:{}};
 try{ const sc=JSON.parse(localStorage.getItem(LS_SCOPE)||'null'); if(sc) SCOPE=Object.assign(SCOPE,sc); }catch(e){}
@@ -1970,7 +2007,7 @@ function ikrMsg(o){
 }
 function fuGroups(){
   const g={}; ALL_ROWS.filter(isOpen).forEach(r=>{ const m=g[r.mitra]=g[r.mitra]||{name:r.mitra,rows:[],urgent:0,belum:0,reg:new Set()}; m.rows.push(r); if((umurJam(r)||0)>28) m.urgent++; if(['BELUM','JADWAL','DISTRIB'].includes(r.st)) m.belum++; if(r.region) m.reg.add(r.region); });
-  const arr=Object.values(g); arr.forEach(m=>m.rows.sort((a,b)=>(a.stasiun||a.region||'').localeCompare(b.stasiun||b.region||'')||(b.umur||0)-(a.umur||0)||String(a.id).localeCompare(String(b.id))));
+  const arr=Object.values(g); arr.forEach(m=>m.rows.sort((a,b)=>(umurJam(b)||0)-(umurJam(a)||0)||String(a.id).localeCompare(String(b.id))));
   return arr;
 }
 /* v19: link lampiran di pesan Follow Up. Ganti FU_LINK dengan link pendek (mis. s.id/xxxx) bila sudah dibuat; kosongkan '' untuk menghilangkan. */
@@ -1995,16 +2032,151 @@ function fuOpen(m){
   sel.value=''; sel.onchange=()=>show(sel.value);
   show(''); $('fuOv').classList.add('show');
 }
+
+/* ============================================================
+   v28.3: PERFORMA TIM (per Teknisi / Tim IKR Partner)
+   ============================================================ */
+const TIM={by:'',q:'',sort:'close',dir:-1,range:30,open:''};
+(function(){ const v=document.createElement('div'); v.className='view'; v.id='v-tim'; $('v-kpi').parentNode.appendChild(v); })();
+function timModes(){ const m=[]; if(ALL_ROWS.some(r=>r.teknisi)) m.push(['teknisi','Teknisi']); if(ALL_ROWS.some(r=>r.ikrp)) m.push(['ikrp','Tim IKR Partner']); return m; }
+function timKey(r){ return TIM.by==='teknisi'?(r.teknisi||'(Belum ada teknisi)'):(ikrpPendek(r.ikrp)||'(Tanpa tim)'); }
+function timStats(){
+  const now=Date.now(), tk=dayKey(new Date()), lim=TIM.range>0?now-TIM.range*864e5:0, g={};
+  dRows().forEach(r=>{ const d=r.rel||r.tglWo; if(lim&&(!d||+d<lim)) return;
+    const k=timKey(r), m=g[k]=g[k]||{name:k,mitra:new Set(),t:0,c:0,o:0,x:0,ok:0,slaN:0,durs:[],ov:0,today:0,rows:[]};
+    m.t++; m.rows.push(r); if(r.mitra) m.mitra.add(r.mitra);
+    if(r.st==='SELESAI'){ m.c++; if(r.sla!=='NA'){ m.slaN++; if(r.sla==='OK') m.ok++; } if(r.dur!=null) m.durs.push(r.dur); if(compDay(r)===tk) m.today++; }
+    else if(r.st==='CANCEL') m.x++; else { m.o++; if(r.sla==='OVER') m.ov++; } });
+  return Object.values(g).map(m=>Object.assign(m,{closeRate:m.t?m.c/m.t*100:0, slaRate:m.slaN?m.ok/m.slaN*100:null, avg:m.durs.length?m.durs.reduce((a,b)=>a+b,0)/m.durs.length:null, mitraTxt:[...m.mitra].sort().join(', ')}));
+}
+const fmtPc=v=>v==null?'–':v.toFixed(1).replace('.',',')+'%', fmtJam=v=>v==null?'–':v.toFixed(1).replace('.',',')+' jam';
+function renderTim(){
+  const root=$('v-tim'); if(!root) return;
+  const modes=timModes();
+  if(!modes.length){ root.innerHTML='<section class="card panel"><div class="empty">Kolom Teknisi atau IKR Partner Name belum terbaca di sheet, jadi performa tim belum bisa dihitung.</div></section>'; return; }
+  if(!modes.some(m=>m[0]===TIM.by)) TIM.by=modes[0][0];
+  const LB=TIM.by==='teknisi'?'Teknisi':'Tim', all=timStats(), q=TIM.q.toLowerCase();
+  let arr=all.filter(m=>!q||m.name.toLowerCase().includes(q)||m.mitraTxt.toLowerCase().includes(q));
+  const val=(m,k)=>k==='name'?m.name:k==='mitra'?m.mitraTxt:m[k]==null?-1:m[k];
+  arr.sort((a,b)=>{ const x=val(a,TIM.sort), y=val(b,TIM.sort); return (typeof x==='string'?x.localeCompare(y):x-y)*TIM.dir||b.t-a.t||a.name.localeCompare(b.name); });
+  const T={t:0,c:0,o:0,x:0,ok:0,slaN:0,durs:[],ov:0,today:0}; all.forEach(m=>{ ['t','c','o','x','ok','slaN','ov','today'].forEach(k=>T[k]+=m[k]); T.durs.push(...m.durs); });
+  const tAvg=T.durs.length?T.durs.reduce((a,b)=>a+b,0)/T.durs.length:null;
+  const card=(l,v,s,c)=>`<div class="c"><div class="l">${l}</div><div class="n"${c?` style="color:${c}"`:''}>${v}</div>${s?`<div class="tm-s">${s}</div>`:''}</div>`;
+  const cols=[['name',LB],['mitra','Mitra'],['t','WO'],['c','CLOSE'],['o','OPEN'],['x','CANCEL'],['closeRate','% Close'],['slaRate','% Tepat SLA'],['avg','Rata-rata SLA'],['ov','OPEN Over SLA'],['today','CLOSE hari ini']];
+  const num=k=>!['name','mitra'].includes(k);
+  const rate=(v,good,mid)=>v==null?'':v>=good?'tm-g':v>=mid?'tm-m':'tm-r';
+  root.innerHTML=`<div class="fu-sum tm-sum">${card('Jumlah '+LB.toLowerCase(),nf(all.length))}${card('Total WO',nf(T.t))}${card('WO CLOSE',nf(T.c),fmtPc(T.t?T.c/T.t*100:0),'var(--green-ink,#14785A)')}${card('Tepat SLA',fmtPc(T.slaN?T.ok/T.slaN*100:null),'dari WO CLOSE')}${card('Rata-rata SLA',fmtJam(tAvg))}${card('OPEN Over SLA',nf(T.ov),'','#C81E1E')}</div>
+  <div class="fu-tools">${modes.length>1?`<select id="tmBy">${modes.map(([k,l])=>`<option value="${k}"${TIM.by===k?' selected':''}>Per ${l}</option>`).join('')}</select>`:''}
+    <div class="seg" id="tmRange">${[[7,'7 hari'],[30,'30 hari'],[0,'Semua']].map(([n,l])=>`<button data-n="${n}"${TIM.range===n?' class="on"':''}>${l}</button>`).join('')}</div>
+    <input type="search" id="tmQ" placeholder="Cari ${LB.toLowerCase()} atau mitra…" value="${esc(TIM.q)}">
+    <button class="btn btn-sm" id="tmCsv">${ic('download')}CSV</button></div>
+  <section class="card panel sec0"><div class="panel-head"><div><h2>${LB} dengan CLOSE terbanyak</h2><div class="sub">${TIM.range?'WO dibuat '+TIM.range+' hari terakhir':'Semua WO'}${MITRA_SEL?' · '+esc(MITRA_SEL):''}</div></div></div><div class="cbox" id="tmBox"><canvas id="chTim"></canvas></div></section>
+  <section class="card panel sec"><div class="panel-head"><div><h2>Peringkat ${LB.toLowerCase()}</h2><div class="sub">${nf(arr.length)} ${LB.toLowerCase()} · klik baris untuk melihat WO OPEN</div></div></div>
+    <div class="rtable-wrap tall-wrap" style="max-height:680px"><table class="tm-tbl"><thead><tr><th>No</th>${cols.map(([k,l])=>`<th class="${num(k)?'num ':''}sortable" data-k="${k}">${l}${TIM.sort===k?(TIM.dir<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead><tbody>${
+      arr.length?arr.map((m,i)=>`<tr data-t="${esc(m.name)}" class="tm-row${TIM.open===m.name?' sel':''}"><td>${i+1}</td><td><b>${esc(m.name)}</b></td><td class="tm-mt">${esc(m.mitraTxt)||'-'}</td><td class="num">${nf(m.t)}</td><td class="num">${nf(m.c)}</td><td class="num">${nf(m.o)}</td><td class="num">${nf(m.x)}</td><td class="num"><span class="tm-pc ${rate(m.closeRate,85,70)}">${fmtPc(m.closeRate)}</span></td><td class="num"><span class="tm-pc ${rate(m.slaRate,85,70)}">${fmtPc(m.slaRate)}</span></td><td class="num">${fmtJam(m.avg)}</td><td class="num">${m.ov?`<b style="color:#C81E1E">${nf(m.ov)}</b>`:'0'}</td><td class="num">${nf(m.today)}</td></tr>${TIM.open===m.name?timDetail(m):''}`).join(''):`<tr><td colspan="12"><div class="empty">Tidak ada data.</div></td></tr>`}</tbody></table></div></section>`;
+  const tb=$('tmBy'); if(tb) tb.onchange=e=>{ TIM.by=e.target.value; TIM.open=''; renderTim(); };
+  root.querySelectorAll('#tmRange button').forEach(b=>b.onclick=()=>{ TIM.range=+b.dataset.n; renderTim(); });
+  $('tmQ').addEventListener('input',debounce(e=>{ TIM.q=e.target.value.trim(); renderTim(); const f=$('tmQ'); f.focus(); f.setSelectionRange(f.value.length,f.value.length); },250));
+  root.querySelectorAll('th.sortable').forEach(th=>th.onclick=()=>{ const k=th.dataset.k; if(TIM.sort===k) TIM.dir*=-1; else { TIM.sort=k; TIM.dir=num(k)?-1:1; } renderTim(); });
+  root.querySelectorAll('tr.tm-row').forEach(tr=>tr.onclick=()=>{ TIM.open=TIM.open===tr.dataset.t?'':tr.dataset.t; renderTim(); });
+  root.querySelectorAll('.wo-link').forEach(b=>b.onclick=e=>{ e.stopPropagation(); openDetail(+b.dataset.i); });
+  $('tmCsv').onclick=()=>{ if(!arr.length) return toast('Tidak ada data'); download(new Blob(['\ufeff'+Papa.unparse(arr.map((m,i)=>({No:i+1,[LB]:m.name,Mitra:m.mitraTxt,WO:m.t,CLOSE:m.c,OPEN:m.o,CANCEL:m.x,'% Close':fmtPc(m.closeRate),'% Tepat SLA':fmtPc(m.slaRate),'Rata-rata SLA (jam)':m.avg==null?'':+m.avg.toFixed(1),'OPEN Over SLA':m.ov,'CLOSE hari ini':m.today})))],{type:'text/csv;charset=utf-8'}),`Performa_${LB}_${stamp()}.csv`); };
+  // grafik
+  const top=all.filter(m=>m.c).sort((a,b)=>b.c-a.c||a.name.localeCompare(b.name)).slice(0,15);
+  $('tmBox').style.height=Math.max(260,top.length*30+70)+'px';
+  emptyChart('tmBox','chTim','Belum ada WO CLOSE pada periode ini.',!top.length);
+  if(!chartBase()) return; destroy('tim'); if(!top.length) return;
+  charts.tim=new Chart($('chTim'),{ type:'bar', data:{ labels:top.map(m=>m.name), datasets:[
+      {label:'Tepat SLA',data:top.map(m=>m.ok),backgroundColor:C_CLOSE,stack:'s'},
+      {label:'Lewat SLA',data:top.map(m=>m.slaN-m.ok),backgroundColor:C_CANCEL,stack:'s'},
+      {label:'SLA tidak tercatat',data:top.map(m=>m.c-m.slaN),backgroundColor:'#94A3B8',stack:'s'} ] },
+    options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false}, layout:{padding:{right:46}},
+      plugins:{totalLabels:{on:true},legend:{position:'bottom',labels:{boxWidth:10,boxHeight:10}},tooltip:{callbacks:{footer:it=>'CLOSE: '+nf(top[it[0].dataIndex].c)}}},
+      scales:{x:{stacked:true,beginAtZero:true,grid:{color:GRID},ticks:{precision:0}},y:{stacked:true,grid:{display:false},ticks:{callback(v){ return shortLbl(this.getLabelForValue(v),isMob()?18:34); }}}},
+      onClick:(e,els)=>{ if(els.length){ TIM.open=top[els[0].index].name; renderTim(); const r=document.querySelector('tr.tm-row.sel'); if(r) r.scrollIntoView({behavior:'smooth',block:'center'}); } } } });
+}
+function timDetail(m){
+  const op=m.rows.filter(isOpen).sort((a,b)=>(umurJam(b)||0)-(umurJam(a)||0));
+  return `<tr class="tm-det"><td colspan="12">${op.length?`<table><thead><tr><th>Nomor WO</th><th>ID Pelanggan</th><th>Nama</th><th>Stasiun</th><th>Status</th><th>Umur</th><th>SLA</th></tr></thead><tbody>${op.slice(0,100).map(r=>`<tr><td><button class="wo-link" data-i="${r._idx}">${esc(r.id)}</button></td><td>${esc(r.cust)||'-'}</td><td>${esc(r.nama)||'-'}</td><td>${esc(r.stasiun||r.region)||'-'}</td><td>${esc(r.statusRaw)||'-'}</td><td>${fmtUmur(umurJam(r))}</td><td>${r.sla==='OVER'?'<span class="b b-over">Over SLA</span>':'<span class="b b-ok">Dalam SLA</span>'}</td></tr>`).join('')}</tbody></table>${op.length>100?`<div class="count">Menampilkan 100 dari ${nf(op.length)} WO OPEN.</div>`:''}`:'<div class="count">Tidak ada WO OPEN.</div>'}</td></tr>`;
+}
+
+/* ============================================================
+   v28.3: UNDUH PDF halaman yang sedang dibuka
+   ============================================================ */
+let PDF_LIB=null;
+function muatSkrip(src){ return new Promise((ok,gagal)=>{ const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=()=>gagal(new Error('Modul PDF gagal dimuat')); document.head.appendChild(s); }); }
+function muatPdfLib(){
+  if(window.html2canvas&&window.jspdf) return Promise.resolve();
+  if(PDF_LIB) return PDF_LIB;
+  PDF_LIB=Promise.all([muatSkrip('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),muatSkrip('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]).catch(e=>{ PDF_LIB=null; throw e; });
+  return PDF_LIB;
+}
+/* html2canvas belum mengenal warna color-mix()/color()/oklch: ubah ke rgb di salinan halaman */
+function pdfWarnaAman(doc){
+  const cv=document.createElement('canvas'); cv.width=cv.height=1; const cx=cv.getContext('2d',{willReadFrequently:true}), memo={};
+  const keRgb=v=>{ if(memo[v]) return memo[v]; cx.clearRect(0,0,1,1); cx.fillStyle='#000'; cx.fillStyle=v; cx.fillRect(0,0,1,1); const d=cx.getImageData(0,0,1,1).data; return memo[v]=`rgba(${d[0]},${d[1]},${d[2]},${(d[3]/255).toFixed(3)})`; };
+  const aneh=/(color|oklch|oklab|lab|lch|hwb|color-mix)\(/;
+  const P=['color','background-color','border-top-color','border-right-color','border-bottom-color','border-left-color','outline-color','text-decoration-color','fill','stroke','caret-color','column-rule-color'];
+  const win=doc.defaultView||window;
+  doc.querySelectorAll('*').forEach(el=>{ const cs=win.getComputedStyle(el);
+    P.forEach(k=>{ const v=cs.getPropertyValue(k); if(v&&aneh.test(v)) el.style.setProperty(k,keRgb(v),'important'); });
+    const bi=cs.getPropertyValue('background-image'); if(bi&&aneh.test(bi)) el.style.setProperty('background-image',bi.replace(/(?:color|oklch|oklab|lab|lch|hwb)\([^()]*\)/g,m=>keRgb(m)),'important');
+    const bs=cs.getPropertyValue('box-shadow'); if(bs&&aneh.test(bs)) el.style.setProperty('box-shadow','none','important');
+    const ws=cs.getPropertyValue('-webkit-text-fill-color'); if(ws&&aneh.test(ws)) el.style.setProperty('-webkit-text-fill-color',keRgb(ws),'important'); });
+}
+let PDF_JALAN=false;
+/* bagian halaman yang difoto satu per satu, supaya kartu tidak terpotong di batas halaman */
+function pdfBlok(el,maxH,out){
+  const vis=c=>c.offsetParent!==null&&c.getBoundingClientRect().height>2;
+  const kids=[...el.children].filter(vis);
+  if(el.getBoundingClientRect().height>maxH&&kids.length>1&&!/^(TABLE|CANVAS)$/.test(el.tagName)&&!el.classList.contains('cbox')) kids.forEach(c=>pdfBlok(c,maxH,out)); else out.push(el);
+}
+async function unduhPdf(){
+  if(PDF_JALAN) return; const view=$('v-'+VIEW); if(!view||!ALL_ROWS.length) return toast('Data belum dimuat');
+  PDF_JALAN=true; const n=NAV.find(x=>x[0]===VIEW), judul=n?n[2]:'Dashboard', y0=window.scrollY;
+  toast('Menyiapkan PDF…'); document.body.classList.add('pdf-mode');
+  try{
+    await muatPdfLib(); window.scrollTo(0,0); await new Promise(r=>setTimeout(r,120));
+    const {jsPDF}=window.jspdf, pdf=new jsPDF({unit:'mm',format:'a4',orientation:'landscape'});
+    const PW=297, PH=210, M=8, CW=PW-2*M, TOP=M+12, BOT=PH-M-6, vw=view.getBoundingClientRect().width, mmPx=CW/vw;
+    const kop=()=>{ pdf.setFont('helvetica','bold'); pdf.setFontSize(12); pdf.setTextColor(16,38,94); pdf.text('STARLITE - '+judul+(MITRA_SEL&&['dashboard','tim'].includes(VIEW)?' - '+MITRA_SEL:''),M,M+5);
+      pdf.setFont('helvetica','normal'); pdf.setFontSize(8); pdf.setTextColor(100,116,139); pdf.text('Data: '+($('updateText').textContent||'-')+'   |   Diunduh: '+fmtDT(new Date()),PW-M,M+5,{align:'right'}); pdf.setDrawColor(37,86,217); pdf.setLineWidth(.5); pdf.line(M,M+8,PW-M,M+8); };
+    kop(); let rowTop=null, rowBot=TOP, x=M;
+    const bloks=[]; [...view.children].filter(c=>c.offsetParent!==null&&c.getBoundingClientRect().height>2).forEach(c=>pdfBlok(c,(BOT-TOP)/mmPx,bloks));
+    const sc=Math.min(2,Math.max(1.5,window.devicePixelRatio||1)), vl=view.getBoundingClientRect().left;
+    for(const el of bloks){
+      const r=el.getBoundingClientRect(), w=r.width*mmPx, h=r.height*mmPx, left=M+(r.left-vl)*mmPx;
+      const cv=await html2canvas(el,{scale:sc,useCORS:true,backgroundColor:'#FFFFFF',logging:false,onclone:pdfWarnaAman,scrollX:0,scrollY:0,windowWidth:document.documentElement.clientWidth});
+      const img=()=>cv.toDataURL('image/jpeg',.92);
+      if(h<=BOT-TOP){
+        // kartu yang berdampingan di layar juga berdampingan di PDF
+        if(rowTop!=null&&left>=x-0.5&&left+w<=PW-M+0.5&&rowTop+h<=BOT){ pdf.addImage(img(),'JPEG',left,rowTop,w,h); x=left+w; rowBot=Math.max(rowBot,rowTop+h+3); continue; }
+        let y=rowBot; if(y+h>BOT&&y>TOP){ pdf.addPage(); kop(); y=TOP; }
+        pdf.addImage(img(),'JPEG',left,y,w,h); rowTop=y; rowBot=y+h+3; x=left+w;
+      } else { // blok sangat panjang (tabel): dipotong per halaman
+        let y=rowBot; if(BOT-y<30){ pdf.addPage(); kop(); y=TOP; }
+        const pxPerMm=cv.height/h; let off=0;
+        while(off<h-0.5){ const potong=Math.min(BOT-y,h-off), c2=document.createElement('canvas'); c2.width=cv.width; c2.height=Math.max(1,Math.ceil(potong*pxPerMm));
+          c2.getContext('2d').drawImage(cv,0,Math.floor(off*pxPerMm),cv.width,c2.height,0,0,cv.width,c2.height);
+          pdf.addImage(c2.toDataURL('image/jpeg',.92),'JPEG',left,y,w,potong); off+=potong; y+=potong+3; if(off<h-0.5){ pdf.addPage(); kop(); y=TOP; } }
+        rowTop=null; rowBot=y; x=M; }
+    }
+    const np=pdf.getNumberOfPages(); for(let i=1;i<=np;i++){ pdf.setPage(i); pdf.setFontSize(8); pdf.setTextColor(148,163,184); pdf.text('Halaman '+i+' dari '+np,PW-M,PH-M+2,{align:'right'}); }
+    pdf.save(`STARLITE_${judul.replace(/\s+/g,'_')}_${stamp()}.pdf`); toast('PDF diunduh');
+  }catch(e){ console.error(e); toast('Membuka jendela cetak, pilih "Simpan sebagai PDF"'); setTimeout(()=>window.print(),300); }
+  finally{ document.body.classList.remove('pdf-mode'); window.scrollTo(0,y0); PDF_JALAN=false; }
+}
+
 function renderFollowUp(){
   const root=$('v-followup'), all=fuGroups(), q=FU.q.toLowerCase();
   let arr=all.filter(m=>(!q||m.name.toLowerCase().includes(q))&&(!FU.onlyUrg||m.urgent>0));
   const so={urgent:(a,b)=>b.urgent-a.urgent||b.rows.length-a.rows.length||a.name.localeCompare(b.name),open:(a,b)=>b.rows.length-a.rows.length||b.urgent-a.urgent||a.name.localeCompare(b.name),nama:(a,b)=>a.name.localeCompare(b.name)}[FU.sort];
   arr.sort(so);
   const tot=all.reduce((s,m)=>s+m.rows.length,0), urg=all.reduce((s,m)=>s+m.urgent,0);
-  root.innerHTML=`<div class="fu-sum"><div class="c"><div class="l">Mitra dengan WO OPEN</div><div class="n">${nf(all.length)}</div></div><div class="c"><div class="l">Total WO OPEN</div><div class="n" style="color:var(--blue)">${nf(tot)}</div></div><div class="c"><div class="l">Urgent (Over SLA)</div><div class="n" style="color:var(--red)">${nf(urg)}</div></div><div class="c"><div class="l">Mitra urgent</div><div class="n">${nf(all.filter(m=>m.urgent>0).length)}</div></div>${ONU.ok?`<div class="c"><div class="l">ONU sudah aktif</div><div class="n" style="color:var(--green-ink)">${nf(all.reduce((s,m)=>s+m.rows.filter(r=>onuCat(r)==='ON').length,0))}</div></div>`:''}</div>
+  root.innerHTML=`<div class="fu-sum"><div class="c"><div class="l">Mitra dengan WO OPEN</div><div class="n">${nf(all.length)}</div></div><div class="c"><div class="l">Total WO OPEN</div><div class="n" style="color:var(--blue)">${nf(tot)}</div></div><div class="c"><div class="l">Urgent (Over SLA)</div><div class="n" style="color:var(--red)">${nf(urg)}</div></div><div class="c"><div class="l">Mitra urgent</div><div class="n">${nf(all.filter(m=>m.urgent>0).length)}</div></div></div>
   <div class="fu-tools"><input type="search" id="fuQ" placeholder="Cari mitra…" value="${esc(FU.q)}"><select id="fuSort"><option value="open"${FU.sort==='open'?' selected':''}>Urut: WO OPEN terbanyak</option><option value="urgent"${FU.sort==='urgent'?' selected':''}>Urut: Urgent terbanyak</option><option value="nama"${FU.sort==='nama'?' selected':''}>Urut: Nama mitra</option></select>
   <label class="chk"><input type="checkbox" id="fuUrg"${FU.onlyUrg?' checked':''}>Hanya mitra urgent</label><label class="chk"><input type="checkbox" id="fuDet"${FU.detUrg?' checked':''}>Pesan hanya memuat WO urgent</label></div>
-  <div class="count" style="margin-bottom:10px">${nf(arr.length)} mitra · detail diurutkan per stasiun lalu WO terlama. Klik nama mitra untuk melihat daftar WO.</div>
+  <div class="count" style="margin-bottom:10px">${nf(arr.length)} mitra · WO terlama di atas</div>
   <div id="fuList">${arr.slice(0,FU.lim).map((m,i)=>`<details class="fu" data-m="${esc(m.name)}"><summary><span class="fu-av" style="background:${FU_COL[i%FU_COL.length]}">${esc(m.name.split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase())}</span><span class="fu-nm"><b>${esc(m.name)}</b><small>${esc([...m.reg].slice(0,3).join(', '))}</small></span><span class="fu-st"><div><small>WO OPEN</small><b>${nf(m.rows.length)}</b></div><div><small>Urgent</small><b class="u">${nf(m.urgent)}</b></div><div><small>Belum visit</small><b>${nf(m.belum)}</b></div></span><button class="btn btn-sm btn-primary" data-copy="${esc(m.name)}">${ic('clipboard-copy')}Copy Pesan</button></summary><div class="fu-body"></div></details>`).join('')||'<div class="empty">Tidak ada mitra dengan WO OPEN.</div>'}</div>
   ${arr.length>FU.lim?`<div style="text-align:center;margin:12px"><button class="btn" id="fuMore">Tampilkan lebih banyak (${nf(arr.length-FU.lim)} mitra)</button></div>`:''}`;
   $('fuQ').addEventListener('input',debounce(e=>{ FU.q=e.target.value.trim(); FU.lim=40; renderFollowUp(); const f=$('fuQ'); f.focus(); f.setSelectionRange(f.value.length,f.value.length); },250));
@@ -2015,7 +2187,7 @@ function renderFollowUp(){
   const byName=Object.fromEntries(all.map(m=>[m.name,m]));
   root.querySelectorAll('button[data-copy]').forEach(b=>b.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); fuOpen(byName[b.dataset.copy]); }));
   root.querySelectorAll('details.fu').forEach(d=>d.addEventListener('toggle',()=>{ if(!d.open) return; const body=d.querySelector('.fu-body'); if(body.dataset.f) return; body.dataset.f=1; const m=byName[d.dataset.m];
-    body.innerHTML=`<table class="fu-tbl"><thead><tr><th>Stasiun</th><th>ID Pelanggan</th><th>Nama</th><th>Status</th>${ONU.ok?'<th>ONU</th>':''}<th>Umur</th><th>SLA</th></tr></thead><tbody>${m.rows.slice(0,300).map(r=>`<tr><td class="c-st">${esc(r.stasiun||r.region||'-')}</td><td class="c-id"><button class="wo-link" data-i="${r._idx}">${esc(r.cust||r.id)}</button></td><td class="c-nm">${esc(r.nama||'-')}</td><td class="c-ss">${esc(r.statusRaw||'-')}</td>${ONU.ok?`<td class="c-onu">${onuBadge(r,false)}</td>`:''}<td class="c-um">${r.umur!=null?nf(r.umur)+' hr':'-'}</td><td class="c-sl">${r.sla==='OVER'?'<span class="b b-over">Over SLA</span>':'<span class="b b-ok">Dalam SLA</span>'}</td></tr>`).join('')}</tbody></table>${m.rows.length>300?`<div class="count">Menampilkan 300 dari ${nf(m.rows.length)} WO; pesan tetap memuat semua.</div>`:''}`;
+    body.innerHTML=`<table class="fu-tbl"><thead><tr><th>Stasiun</th><th>ID Pelanggan</th><th>Nama</th><th>Status</th><th>Umur</th><th>SLA</th></tr></thead><tbody>${m.rows.slice(0,300).map(r=>`<tr><td class="c-st">${esc(r.stasiun||r.region||'-')}</td><td class="c-id"><button class="wo-link" data-i="${r._idx}">${esc(r.cust||r.id)}</button></td><td class="c-nm">${esc(r.nama||'-')}</td><td class="c-ss">${esc(r.statusRaw||'-')}</td><td class="c-um">${fmtUmur(umurJam(r))}</td><td class="c-sl">${r.sla==='OVER'?'<span class="b b-over">Over SLA</span>':'<span class="b b-ok">Dalam SLA</span>'}</td></tr>`).join('')}</tbody></table>${m.rows.length>300?`<div class="count">Menampilkan 300 dari ${nf(m.rows.length)} WO; pesan tetap memuat semua.</div>`:''}`;
     body.querySelectorAll('.wo-link').forEach(b=>b.addEventListener('click',()=>openDetail(+b.dataset.i))); }));
 }
 
@@ -2030,17 +2202,16 @@ function renderHero(){
   const hA=hr.filter(r=>r.sumber===SRC_AIDC).length, hM=hr.filter(r=>r.sumber===SRC_CS).length;
   const srcLine=SRC_ON()?`<div class="hero-src"><span class="hs-a">AIDC <b>${nf(hA)}</b></span><span class="hs-m">Mekari / CS <b>${nf(hM)}</b></span></div>`:'';
   const tile=(l,v,c,pc)=>`<div class="ht ht-${l.toLowerCase().replace(/[^a-z]/g,'')}"><div class="hl">${l}</div><div class="hv">${nf(v)}</div><div class="hb"><i style="width:${Math.min(100,pc).toFixed(1)}%;background:${c}"></i></div><div class="hp">${pc.toFixed(1).replace('.',',')}%</div></div>`;
-  const sal='Data per '+fmtDate(new Date());
-  el.innerHTML=`<div class="hero-l"><div class="hero-k">${sal}</div><h2>Ringkasan WO Visit${MITRA_SEL?' — '+esc(MITRA_SEL):''}</h2><p>Total ${nf(tot)} WO${M?' (Metabase)':''}. Hari ini tercatat <b>${nf(hi.tot)} WO baru</b>${SRC_ON()?` (AIDC ${nf(hA)}, Mekari ${nf(hM)})`:''} dan ${nf(todayN)} WO CLOSE. Terdapat ${nf(urgM)} mitra dengan WO OPEN yang melewati SLA.</p></div>
+  const h=new Date().getHours(), sal=h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam';
+  el.innerHTML=`<div class="hero-l"><div class="hero-k">${sal}</div><h2>Ringkasan WO Visit${MITRA_SEL?' — '+esc(MITRA_SEL):''}</h2><p>${nf(tot)} WO${M?' (Metabase)':''} · <b>${nf(hi.tot)} WO baru hari ini</b> · ${nf(todayN)} CLOSE hari ini · ${nf(urgM)} mitra punya WO OPEN Over SLA</p></div>
    <div class="hero-ring" style="--p:${cr.toFixed(1)}"><div class="rin"><b>${cr.toFixed(1).replace('.',',')}%</b><span>WO CLOSE</span></div></div>
-   <div class="hero-t"><div class="hero-cap">WO baru hari ini: ${nf(hi.tot)}${srcLine}</div>${tile('Close',hi.close,'#34D399',hi.tot?hi.close/hi.tot*100:0)}${tile('Open',hi.open,'#60A5FA',hi.tot?hi.open/hi.tot*100:0)}${tile('Cancel',hi.cancel,'#F87171',hi.tot?hi.cancel/hi.tot*100:0)}${tile('Over SLA',hi.ov,'#FBBF24',hi.tot?hi.ov/hi.tot*100:0)}</div>`;
+   <div class="hero-t"><div class="hero-cap">WO baru hari ini · ${nf(hi.tot)}${srcLine}</div>${tile('Close',hi.close,'#34D399',hi.tot?hi.close/hi.tot*100:0)}${tile('Open',hi.open,'#60A5FA',hi.tot?hi.open/hi.tot*100:0)}${tile('Cancel',hi.cancel,'#F87171',hi.tot?hi.cancel/hi.tot*100:0)}${tile('Over SLA',hi.ov,'#FBBF24',hi.tot?hi.ov/hi.tot*100:0)}</div>`;
 }
 
 function saveScroll(){ try{ sessionStorage.setItem('sl_scroll',JSON.stringify({v:VIEW,y:Math.round(window.scrollY||0)})); }catch(e){} }
 window.addEventListener('pagehide',saveScroll); document.addEventListener('visibilitychange',()=>{ if(document.hidden) saveScroll(); });
 let SCROLL_DONE=false; function restoreScroll(){ if(SCROLL_DONE) return; SCROLL_DONE=true; try{ const o=JSON.parse(sessionStorage.getItem('sl_scroll')||'null'); if(o&&o.v===VIEW&&o.y>0) setTimeout(()=>window.scrollTo(0,o.y),250); }catch(e){} }
 function startLoad(){
-  loadOnu(); setInterval(()=>{ if(!document.hidden) loadOnu(); },5*60*1000);
   /* tampilkan data cache dulu (jika ada), lalu ambil data terbaru */
   cacheGet().then(c=>{ if(c&&c.txt){ try{ const res=Papa.parse(c.txt,{skipEmptyLines:true}); handleParsed(res.data); HAS_DATA=true; LAST_OK=new Date(c.ts); setStatus(true); $('updateText').textContent=fmtDT(new Date(c.ts))+' (cache)'; stopLoadUi(); restoreScroll(); fetchLive(); }catch(e){} } }).catch(()=>{}).then(()=>loadData(true));
 }
@@ -2071,13 +2242,13 @@ function renderSumber(){
   const el=$('srcSec'); if(!el) return;
   if(!SRC_ON()){ el.style.display='none'; return; } el.style.display='';
   const A=dRows(), tot=A.length||1;
+  const nA=A.filter(r=>r.sumber===SRC_AIDC).length, pA=A.length?nA/A.length*100:0;
   const card=(k,col)=>{ const rs=A.filter(r=>r.sumber===k), c=cnt(rs), over=rs.filter(r=>isOpen(r)&&r.sla==='OVER').length, pc=rs.length/tot*100;
-    return `<button class="wk-c src-c" data-k="${esc(k)}" style="text-align:left;cursor:pointer;border-top:3px solid ${col}"><div class="l">${esc(k)}</div><div class="v">${nf(rs.length)}</div><div class="u">${pc.toFixed(1).replace('.',',')}% dari total WO</div>
-      <div style="height:6px;border-radius:6px;background:var(--line);margin:8px 0 6px;overflow:hidden"><div style="height:100%;width:${pc}%;background:${col}"></div></div>
-      <div class="u">OPEN ${nf(rs.filter(isOpen).length)} · CLOSE ${nf(c.SELESAI)} · CANCEL ${nf(c.CANCEL)} · Open Over SLA ${nf(over)}</div></button>`; };
-  el.innerHTML=`<div class="panel-head"><div><h2>Sumber Pembuatan WO</h2><div class="sub">AIDC = WO dibuat dari endpoint AIDC (Mohon periksa: RX Abnormal, Masalah: Sinyal Optik Lemah) · selain itu = dibuat dari Mekari / CS</div></div></div>
-    <div class="wk-cards" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">${card(SRC_AIDC,'#7C3AED')}${card(SRC_CS,'#2556D9')}</div>
-    <div class="count" style="margin-top:8px">${SRC_MODE==='text'?'Dibaca dari kolom "'+esc(String(HEADERS[SRC_COL]||('kolom '+(SRC_COL+1))).slice(0,60))+'". ':'Kolom teks "dibuat dari endpoint AIDC" tidak ditemukan; sementara dibaca dari kolom Dibuat oleh / Nama IKR. '}Klik kartu untuk melihat daftar WO.</div>`;
+    return `<button class="src-c" data-k="${esc(k)}" style="--c:${col}"><span class="sc-h"><i></i>${esc(k)}</span><span class="sc-n">${nf(rs.length)}<em>${pc.toFixed(1).replace('.',',')}%</em></span>
+      <span class="sc-d">OPEN ${nf(rs.filter(isOpen).length)} · CLOSE ${nf(c.SELESAI)} · CANCEL ${nf(c.CANCEL)} · OPEN Over SLA ${nf(over)}</span></button>`; };
+  el.innerHTML=`<div class="src-t" title="${SRC_MODE==='text'?'Dari kolom '+esc(String(HEADERS[SRC_COL]||('kolom '+(SRC_COL+1))).slice(0,60)):'Dari kolom Dibuat oleh / Nama IKR'}">Sumber WO</div>
+    <div class="src-bar-line"><i style="width:${pA}%;background:#7C3AED"></i><i style="width:${100-pA}%;background:#2556D9"></i></div>
+    <div class="src-cards">${card(SRC_AIDC,'#7C3AED')}${card(SRC_CS,'#2556D9')}</div>`;
   el.querySelectorAll('.src-c').forEach(b=>b.addEventListener('click',()=>toTable({sumber:b.dataset.k})));
 }
 /* ============================================================
@@ -2148,7 +2319,6 @@ function matchRow(r,skip){
   if(F.closeDay && (r.st!=='SELESAI' || compDay(r)!==F.closeDay)) return false;
   if(F.umur){ const b=UMUR_B.find(x=>x.k===F.umur), h=umurJam(r); if(!isOpen(r)||!b||h==null||h<b.min||h>=b.max) return false; }
   if(F.stasiun && r.stasiun!==F.stasiun) return false;
-  if(F.onu && onuCat(r)!==F.onu) return false;
   if(!skip.rca && F.rca && r.rca!==F.rca) return false;
   if(F.mitra && r.mitra!==F.mitra) return false;
   if(F.kategori && r.kategori!==F.kategori) return false;
@@ -2314,7 +2484,7 @@ function renderUmur(){
   const lewat=UMUR_B.filter(b=>b.min>=28).reduce((a,b)=>a+cnt[b.k],0), p1=v=>(nh?v/nh*100:0).toFixed(1).replace('.',',')+'%';
   const ms=Object.keys(perM).sort((a,b)=>perM[b].t-perM[a].t||a.localeCompare(b)), show=UMUR_ALL?ms:ms.slice(0,10);
   let mx=1; ms.forEach(m=>UMUR_B.forEach(b=>{ if((perM[m][b.k]||0)>mx) mx=perM[m][b.k]; }));
-  el.innerHTML=`<div class="panel-head"><div><h2>Umur WO OPEN</h2><div class="sub">Dihitung sejak WO dibuat hingga saat ini. Batas SLA 28 jam.</div></div></div>
+  el.innerHTML=`<div class="panel-head"><div><h2>Umur WO OPEN</h2><div class="sub">Dihitung dari Work Order Created At sampai sekarang · batas SLA 28 jam · klik angka untuk membuka daftar WO</div></div></div>
     <div class="um-stats">
       <div class="um-st"><div class="k">Total WO OPEN</div><div class="v">${nf(op.length)}</div></div>
       <div class="um-st warn"><div class="k">Lewat 28 jam</div><div class="v">${nf(lewat)}<small>${p1(lewat)}</small></div></div>
@@ -2334,13 +2504,13 @@ function renderUmur(){
 }
 function renderAll(){
   updateToday(); renderNotif();
-  if(VIEW==='dashboard'){ renderHero(); renderKpi(); renderUmur(); renderOnuSec(); renderSumber(); renderStatus(); renderRegion(); renderSla(); renderDaily(); renderMitra(); renderRca(); renderRcaExtra(); }
+  if(VIEW==='dashboard'){ renderHero(); renderKpi(); renderUmur(); renderSumber(); renderStatus(); renderRegion(); renderSla(); renderDaily(); renderMitra(); renderRca(); renderRcaExtra(); }
   else if(VIEW==='detail'){ renderTable(); const rc=$('resultCount');
-    rc.innerHTML=`Menampilkan ${nf(FILTERED.length)} dari ${nf(ALL_ROWS.length)} WO`+(F.closeDay?` · <b style="color:#14785A">hanya WO CLOSE ${F.closeDay===dayKey(new Date())?'hari ini':fmtDate(new Date(F.closeDay+'T00:00:00'))}</b> <a href="#" id="clrClose" style="color:var(--blue)">hapus filter</a>`:'')+(F.umur?` · <b style="color:#C2410C">WO OPEN umur ${esc((UMUR_B.find(b=>b.k===F.umur)||{}).l||'')}</b> <a href="#" id="clrUmur" style="color:var(--blue)">hapus filter</a>`:'')+(F.onu?` · <b>Status ONU: ${esc(ONU_CAT[F.onu].l)}</b> <a href="#" id="clrOnu" style="color:var(--blue)">hapus filter</a>`:'');
-    const co=$('clrOnu'); if(co) co.onclick=e=>{ e.preventDefault(); F.onu=''; page=1; applyFilters(); };
+    rc.innerHTML=`Menampilkan ${nf(FILTERED.length)} dari ${nf(ALL_ROWS.length)} WO`+(F.closeDay?` · <b style="color:#14785A">hanya WO CLOSE ${F.closeDay===dayKey(new Date())?'hari ini':fmtDate(new Date(F.closeDay+'T00:00:00'))}</b> <a href="#" id="clrClose" style="color:var(--blue)">hapus filter</a>`:'')+(F.umur?` · <b style="color:#C2410C">WO OPEN umur ${esc((UMUR_B.find(b=>b.k===F.umur)||{}).l||'')}</b> <a href="#" id="clrUmur" style="color:var(--blue)">hapus filter</a>`:'');
     const cu=$('clrUmur'); if(cu) cu.onclick=e=>{ e.preventDefault(); F.umur=''; page=1; applyFilters(); };
     const cc=$('clrClose'); if(cc) cc.onclick=e=>{ e.preventDefault(); F.closeDay=''; page=1; applyFilters(); }; }
   else if(VIEW==='followup'){ renderFollowUp(); }
+  else if(VIEW==='tim'){ renderTim(); }
   else if(VIEW==='weekly'){ renderWeekly(); }
   else if(VIEW==='peta'){ renderPeta(); }
   else { renderKpiMitra(); }
@@ -2375,20 +2545,20 @@ function renderKpi(){
   const KI={MITRA:'users',ALL:'layers',CLOSE:'circle-check',OPEN:'hourglass',CANCEL:'ban',OVER:'triangle-alert',SLA:'shield-check',AVG:'timer'};
   const card=(key,label,val,sub,cls,link,chip)=>`<button class="k8 ${cls}" data-k="${key}"><span class="top"><span class="l">${label}</span><span class="ico">${ic(KI[key])}</span></span><span class="n">${val}${chip?`<em class="chip">${chip}</em>`:''}</span><span class="s">${sub}</span><span class="go">${link?'Lihat detail →':'&nbsp;'}</span></button>`;
   $('kpiGrid').innerHTML=
-    card('MITRA','Jumlah Mitra',nf(mitraN),'Mitra aktif','c-blue',true)+
-    card('ALL','Total WO',nf(tot),M?'Sumber: Metabase':'Seluruh WO','',true)+
-    card('CLOSE','WO CLOSE',nf(close),'dari total WO','c-green',true,pct(close,tot))+
+    card('MITRA','Mitra',nf(mitraN),'mitra aktif','c-blue',true)+
+    card('ALL','Total WO',nf(tot),M?'Metabase':'semua status','',true)+
+    card('CLOSE','WO CLOSE',nf(close),'selesai','c-green',true,pct(close,tot))+
     card('OPEN','WO OPEN',nf(open),'belum selesai','c-red',true,pct(open,tot))+
-    card('CANCEL','WO CANCEL',nf(cancel),'dari total WO','c-gray',true,pct(cancel,tot))+
-    card('OVER','WO Over SLA',nf(M?M.over:over.length),'OPEN '+nf(oo)+' · CLOSE '+nf(oc)+(ox?' · Cancel '+nf(ox):''),'c-orange',true,pct(M?M.over:over.length,tot))+
-    card('SLA','WO Dalam SLA',nf(ok),'sesuai batas SLA','c-blue',true,pct(ok,tot))+
-    card('AVG','Rata-rata SLA',avg==null?'–':avg.toFixed(1).replace('.',',')+'<small> jam</small>',avg==null?'Data waktu belum tersedia':'Dari '+nf(durs.length)+' WO CLOSE','c-blue',false);
+    card('CANCEL','WO CANCEL',nf(cancel),'dibatalkan','c-gray',true,pct(cancel,tot))+
+    card('OVER','Over SLA',nf(M?M.over:over.length),nf(oo)+' masih OPEN','c-orange',true,pct(M?M.over:over.length,tot))+
+    card('SLA','Dalam SLA',nf(ok),'semua status','c-blue',true,pct(ok,tot))+
+    card('AVG','Rata-rata SLA',avg==null?'–':avg.toFixed(1).replace('.',',')+'<small> jam</small>',avg==null?'belum ada data':'dari '+nf(durs.length)+' WO CLOSE','c-blue',false);
   $('kpiGrid').querySelectorAll('.k8').forEach(b=>b.addEventListener('click',()=>{
     const k=b.dataset.k;
     if(k==='MITRA'){ goTo('mitraSec'); return; } if(k==='AVG'){ showView('detail'); return; }
     toTable(k==='ALL'?{}:k==='OVER'?{sla:'OVER'}:k==='SLA'?{sla:'OK'}:{status:k});
   }));
-  $('strip').innerHTML='<span><b>Cakupan data:</b> '+esc(scopeText())+(M?' (angka KPI dari Metabase)':'')+'. Over SLA merupakan indikator, bukan status WO.</span>';
+  $('strip').innerHTML='<span><b>Cakupan:</b> '+esc(scopeText())+(M?' · angka dari Metabase':'')+'</span>';
 }
 function destroy(k){ if(charts[k]){ charts[k].destroy(); charts[k]=null; } }
 function hexA(h,a){ const n=parseInt(h.slice(1),16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; }
@@ -2398,7 +2568,9 @@ const totalLabels={ id:'totalLabels', afterDatasetsDraw(ch,args,o){ if(!o||!o.on
   for(let i=0;i<n;i++){ let sum=0,last=null; ch.data.datasets.forEach((d,di)=>{ const v=+d.data[i]||0; sum+=v; const m=ch.getDatasetMeta(di); if(v>0&&m.data[i]) last=m.data[i]; }); if(!sum||!last) continue; if(h){ c.textAlign='left'; c.fillText(nf(sum),last.x+7,last.y); } else { c.textAlign='center'; c.fillText(nf(sum),last.x,last.y-9); } } c.restore(); } };
 if(typeof Chart!=='undefined'){ try{ Chart.register(autoGrad,totalLabels); }catch(e){} }
 const isMob=()=>window.innerWidth<=900, shortLbl=(v,n)=>{ v=String(v); return v.length>n?v.slice(0,n-1)+'…':v; };
-function chartBase(){ if(typeof Chart==='undefined') return false; const D=Chart.defaults; D.font.family="'Inter',system-ui,sans-serif"; D.font.size=isMob()?10:11; D.color=isDark()?'#9FB0CC':'#647589'; D.borderColor=isDark()?'#223250':'#E3E9F3'; GRID=isDark()?'#1E2D49':(isKrem()?'#ECE5D9':'#EEF2F8'); setPalet();
+/* label grafik dipecah jadi 2 baris supaya nama RCA tidak terpotong */
+function wrapLbl(v,n){ const w=String(v).split(/\s+/), L=['']; w.forEach(x=>{ const c=L[L.length-1]; if(c&&(c+' '+x).length>n){ if(L.length===2){ L[1]+=' '+x; } else L.push(x); } else L[L.length-1]=c?c+' '+x:x; }); if(L[1]&&L[1].length>n) L[1]=L[1].slice(0,n-1)+'…'; return L.length>1?L:L[0]; }
+function chartBase(){ if(typeof Chart==='undefined') return false; const D=Chart.defaults; D.font.family="'Inter',system-ui,sans-serif"; D.font.size=isMob()?11:12; D.color=isDark()?'#9FB0CC':'#647589'; D.borderColor=isDark()?'#223250':'#E3E9F3'; GRID=isDark()?'#1E2D49':(isKrem()?'#ECE5D9':'#EEF2F8'); setPalet();
   D.elements.bar.borderRadius=7; D.elements.bar.borderSkipped=false; D.datasets.bar.maxBarThickness=isMob()?18:26; D.datasets.bar.categoryPercentage=.82; D.datasets.bar.barPercentage=.78;
   D.plugins.legend.labels.usePointStyle=true; D.plugins.legend.labels.pointStyle='rectRounded'; D.plugins.legend.labels.boxWidth=9; D.plugins.legend.labels.boxHeight=9; D.plugins.legend.labels.padding=14;
   const t=D.plugins.tooltip; t.backgroundColor=isDark()?'rgba(8,16,32,.96)':'rgba(15,23,42,.94)'; t.titleColor='#fff'; t.bodyColor='#E2E8F0'; t.padding=11; t.cornerRadius=10; t.boxPadding=5; t.usePointStyle=true; t.titleFont={weight:'700',size:12};
@@ -2417,7 +2589,7 @@ function renderStatus(){
   $('legend').querySelectorAll('.lg').forEach(b=>b.addEventListener('click',()=>toTable({status:b.dataset.k})));
   $('openBreak').innerHTML='';
   const over=base.filter(r=>r.sla==='OVER'), oo=over.filter(isOpen).length;
-  $('overNote').innerHTML=tot?`<b>Over SLA: ${nf(over.length)} WO</b> (${pct(over.length,tot)}), ${nf(oo)} di antaranya masih OPEN. WO tersebut tetap tercatat sesuai statusnya (OPEN, CLOSE, atau CANCEL).`:'';
+  $('overNote').innerHTML=tot?`<b>Over SLA ${nf(over.length)} WO</b> (${pct(over.length,tot)}, semua status) · ${nf(oo)} masih OPEN`:'';
   emptyChart('donutBox','chDonut','Belum ada data.',!tot);
   if(!chartBase()) return; destroy('donut'); if(!tot) return;
   charts.donut=new Chart($('chDonut'),{ type:'doughnut',
@@ -2426,47 +2598,8 @@ function renderStatus(){
       onClick:(e,els)=>{ if(els.length) toTable({status:items[els[0].index][0]}); } } });
 }
 
-/* ---------- Status ONU pelanggan ----------
-   Sheet STATUS_ONU diisi oleh skrip cek_onu.py yang berjalan di komputer kantor (IP terdaftar di API OLT Inventory).
-   Dashboard hanya membaca sheet itu; kunci API tidak pernah ada di halaman ini. */
-const ONU_URL="https://docs.google.com/spreadsheets/d/1Ki9oR-ODT7unF35LXDKR5fRFKxWSe87ckTVZLyzMz9M/gviz/tq?tqx=out:csv&sheet=STATUS_ONU&headers=1";
-let ONU={map:{},ok:false,cek:''};
-const onuKey=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-const ONU_CAT={ ON:{l:'Aktif',c:'b-ok'}, OFF:{l:'Tidak aktif',c:'b-over'}, LOSS:{l:'Tidak aktif (PON loss)',c:'b-over'}, STALE:{l:'Data belum terbaru',c:'b-gray'},
-  NF:{l:'SN tidak ditemukan',c:'b-gray'}, NOSN:{l:'SN belum tercatat',c:'b-gray'}, UNK:{l:'Tidak diketahui',c:'b-gray'}, NA:{l:'Belum dicek',c:'b-gray'} };
-const ONU_ORD=['OFF','LOSS','ON','STALE','UNK','NF','NOSN','NA'];
-const onuOf=r=>ONU.map[onuKey(r.cust)]||null;
-function onuCat(r){ const o=onuOf(r); if(!o) return 'NA';
-  if(/belum tercatat/i.test(o.ket)) return 'NOSN'; if(/tidak ditemukan/i.test(o.ket)) return 'NF';
-  if(o.stale) return 'STALE'; if(o.onu==='online') return 'ON';
-  if(o.onu==='offline') return /loss/.test(o.pon)?'LOSS':'OFF'; return 'UNK'; }
-function onuBadge(r,detail){ const k=onuCat(r), o=onuOf(r), c=ONU_CAT[k];
-  return `<span class="b ${c.c}">${c.l}</span>`+(detail&&o?`<span class="sub-mute">${o.olt?esc(o.olt)+(o.lok?' '+esc(o.lok):'')+' · ':''}${o.asOf?'data '+esc(o.asOf):'dicek '+esc(o.cek)}</span>`:''); }
-function loadOnu(){
-  return fetchTimeout(ONU_URL+'&_='+Date.now(),30000).then(t=>{
-    const d=Papa.parse(t,{skipEmptyLines:true}).data; if(!d||d.length<2) return;
-    const h=d[0].map(x=>String(x).toLowerCase().replace(/[^a-z]/g,'')), ix=n=>h.indexOf(n);
-    const I={id:ix('idpelanggan'),sn:ix('snonu'),onu:ix('statusonu'),pon:ix('statuspon'),olt:ix('olt'),lok:ix('lokasipon'),asOf:ix('dataper'),stale:ix('datalama'),cek:ix('dicekpada'),ket:ix('keterangan')};
-    if(I.id<0||I.onu<0) return;
-    const m={}; let cek='';
-    d.slice(1).forEach(r=>{ const g=k=>I[k]>=0?String(r[I[k]]==null?'':r[I[k]]).trim():''; const k=onuKey(g('id')); if(!k) return;
-      m[k]={sn:g('sn'),onu:g('onu').toLowerCase(),pon:g('pon').toLowerCase(),olt:g('olt'),lok:g('lok'),asOf:g('asOf'),stale:/^ya/i.test(g('stale')),cek:g('cek'),ket:g('ket')}; if(g('cek')>cek) cek=g('cek'); });
-    ONU={map:m,ok:true,cek}; if(typeof ALL_ROWS!=='undefined'&&ALL_ROWS.length) renderAll();
-  }).catch(e=>console.warn('status ONU:',e&&e.message));
-}
-function renderOnuSec(){
-  const el=$('onuSec'); if(!el) return;
-  if(!ONU.ok){ el.innerHTML=`<div class="panel-head"><div><h2>Status ONU Pelanggan (WO OPEN)</h2><div class="sub">Data status ONU belum tersedia. Sheet STATUS_ONU akan terisi setelah skrip pengecekan dijalankan.</div></div></div>`; return; }
-  const op=dRows().filter(isOpen), n={}; ONU_ORD.forEach(k=>n[k]=0); op.forEach(r=>n[onuCat(r)]++);
-  const lain=n.STALE+n.UNK+n.NF+n.NOSN+n.NA, tile=(k,l,s,col)=>`<button class="um-t" data-o="${k}" style="--c:${col}"${(k==='LAIN'?lain:n[k])?'':' data-nol="1"'}><span class="um-l">${l}</span><b>${nf(k==='LAIN'?lain:n[k])}</b><span class="um-s">${s} · ${pct(k==='LAIN'?lain:n[k],op.length)}</span></button>`;
-  el.innerHTML=`<div class="panel-head"><div><h2>Status ONU Pelanggan (WO OPEN)</h2><div class="sub">${nf(op.length)} WO OPEN · pengecekan terakhir ${esc(ONU.cek||'-')} WIB</div></div></div>
-    <div class="um-tiles">${tile('ON','Aktif','ONU online',C_CLOSE)}${tile('OFF','Tidak aktif','ONU offline',C_CANCEL)}${tile('LOSS','Tidak aktif (PON loss)','Gangguan di sisi PON','#9F1239')}${tile('LAIN','Belum dapat dipastikan','Belum dicek, SN belum ada, atau data lama','#94A3B8')}</div>
-    <div class="legend-note">WO OPEN dengan ONU <b>Aktif</b> perlu diverifikasi ke mitra, karena layanan pelanggan sudah berjalan normal.</div>`;
-  el.querySelectorAll('.um-t').forEach(b=>b.addEventListener('click',()=>{ const k=b.dataset.o; if(k==='LAIN'){ toTable({status:'OPEN',mitra:MITRA_SEL||''}); return; } toTable({status:'OPEN',onu:k,mitra:MITRA_SEL||''}); }));
-}
-
 /* ---------- WO harian ---------- */
-let DC={range:14,date:'',page:1}, DAILY_RANGE=14, DAILY_VIEW=(()=>{try{return localStorage.getItem('starlite_daily_view')||'chart';}catch(e){return 'chart';}})(); const HARI=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+let DC={range:14,date:'',page:1}, DAILY_RANGE=14; const HARI=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
 const barLabels={ id:'barLabels', afterDatasetsDraw(chart){
   const ctx=chart.ctx; ctx.save(); ctx.font="700 10.5px Inter, sans-serif"; ctx.textAlign='center'; ctx.textBaseline='bottom';
   chart.data.datasets.forEach((ds,di)=>{ const meta=chart.getDatasetMeta(di); if(meta.hidden) return; ctx.fillStyle=ds.backgroundColor;
@@ -2483,23 +2616,10 @@ function renderDaily(){
   const allDays=days.slice(); const sh=DAILY_RANGE>0?allDays.slice(-DAILY_RANGE):allDays; days.length=0; sh.forEach(d=>days.push(d));
   document.querySelectorAll('#dailyRange button').forEach(b=>b.classList.toggle('on',+b.dataset.n===DAILY_RANGE));
   $('dailySub').textContent=(MITRA_SEL?MITRA_SEL+' · ':'')+`${days.length} hari terakhir`;
-  const avgD=v=>{ const a=v/Math.max(1,days.length); return a>=10?nf(Math.round(a)):a.toFixed(1).replace('.',','); };
   { const tc=sum('c'), to=sum('o'), tx=sum('x'), best=days.reduce((b,k)=>get(k,'c')>get(b,'c')?k:b,days[0]||'');
-    $('dailyStats').innerHTML=[['CLOSE',nf(tc)+'<small> · '+avgD(tc)+'/hari</small>','dg'],['OPEN baru',nf(to)+'<small> · '+avgD(to)+'/hari</small>','db'],['CANCEL',nf(tx)+'<small> · '+avgD(tx)+'/hari</small>','dr'],['Total WO',nf(tc+to+tx)+'<small> · '+avgD(tc+to+tx)+'/hari</small>',''],['CLOSE tertinggi',best&&get(best,'c')?nf(get(best,'c'))+'<small> · '+esc(fmtDate(new Date(best)))+'</small>':'–','']]
+    $('dailyStats').innerHTML=[['CLOSE',nf(tc),'dg'],['Rata-rata / hari',nf(Math.round(tc/Math.max(1,days.length))),''],['OPEN baru',nf(to),'db'],['CANCEL',nf(tx),'dr'],['CLOSE tertinggi',best&&get(best,'c')?nf(get(best,'c'))+'<small> · '+esc(fmtDate(new Date(best)))+'</small>':'–','']]
       .map(([l,v,c])=>`<div class="ds ${c}"><span>${l}</span><b>${v}</b></div>`).join(''); }
-  $('dailyNote').innerHTML='Keterangan: WO CLOSE dihitung berdasarkan tanggal <b>Visit Completed Time</b>, sedangkan WO OPEN dan CANCEL berdasarkan tanggal WO dibuat.';
-  const isTbl=DAILY_VIEW==='table';
-  document.querySelectorAll('#dailyView button').forEach(b=>b.classList.toggle('on',b.dataset.v===DAILY_VIEW));
-  $('dailyScroll').style.display=isTbl?'none':''; $('dailyTbl').style.display=isTbl?'':'none';
-  $('dailySub').textContent=(MITRA_SEL?MITRA_SEL+' · ':'')+`${days.length} hari terakhir`;
-  { const tb=days.slice().reverse().map(k=>{ const c=get(k,'c'),o=get(k,'o'),x=get(k,'x'),t=c+o+x; const d=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10)); const n=(v,col)=>v?`<td class="num" style="color:${col};font-weight:700">${nf(v)}</td>`:'<td class="num zero">0</td>';
-      return `<tr data-d="${k}"${k===todayK?' class="sel"':''}><td class="nw">${HARI[d.getDay()]}, ${fmtDate(d)}${k===todayK?' <span class="b b-ok">Hari ini</span>':''}</td>${n(c,'var(--green-ink)')}${n(o,'var(--blue)')}${n(x,'var(--red-ink)')}<td class="num"><b>${nf(t)}</b></td><td class="num">${t?pct(c,t):'–'}</td></tr>`; }).join('');
-    const tc=sum('c'), to=sum('o'), tx=sum('x'), tt=tc+to+tx;
-    $('dailyTbl').innerHTML=`<table><thead><tr><th>Tanggal</th><th class="num">CLOSE</th><th class="num">OPEN baru</th><th class="num">CANCEL</th><th class="num">Total</th><th class="num">% CLOSE</th></tr></thead><tbody>${tb||'<tr><td colspan="6"><div class="empty">Belum ada data tanggal.</div></td></tr>'}</tbody>
-      <tfoot><tr><td>Total ${nf(days.length)} hari</td><td class="num">${nf(tc)}</td><td class="num">${nf(to)}</td><td class="num">${nf(tx)}</td><td class="num">${nf(tt)}</td><td class="num">${tt?pct(tc,tt):'–'}</td></tr>
-      <tr><td>Rata-rata / hari</td><td class="num">${avgD(tc)}</td><td class="num">${avgD(to)}</td><td class="num">${avgD(tx)}</td><td class="num">${avgD(tt)}</td><td></td></tr></tfoot></table>`;
-    $('dailyTbl').querySelectorAll('tr[data-d]').forEach(tr=>tr.addEventListener('click',()=>toTable({closeDay:tr.dataset.d}))); }
-  if(isTbl){ destroy('daily'); return; }
+  $('dailyNote').innerHTML='CLOSE per tanggal Visit Completed (kolom K). OPEN dan CANCEL per tanggal WO dibuat (sumbu kanan).';
   emptyChart('dailyBox','chDaily','Belum ada data tanggal.',!days.length);
   if(!chartBase()) return; destroy('daily'); if(!days.length) return;
   // v21: grafik garis + area gradasi. CLOSE di sumbu kiri; OPEN & CANCEL (angkanya kecil) di sumbu kanan agar tetap terlihat.
@@ -2526,6 +2646,9 @@ function renderDaily(){
         y2:{position:'right',beginAtZero:true,grace:'25%',grid:{display:false},ticks:{precision:0},title:{display:true,text:'WO OPEN / CANCEL',color:C_OPEN,font:{weight:600}}} },
       onClick:(e,els)=>{ if(els.length) toTable({closeDay:days[els[0].index]}); } } });
   wrap.scrollLeft=wrap.scrollWidth;
+  const tb=days.slice().reverse().map(k=>{ const c=get(k,'c'),o=get(k,'o'),x=get(k,'x'); const d=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10)); return `<tr data-d="${k}"${k===todayK?' class="sel"':''}><td class="nw">${HARI[d.getDay()]}, ${fmtDate(d)}${k===todayK?' <span class="b b-ok">Hari ini</span>':''}</td><td class="num" style="color:var(--green-ink);font-weight:700">${nf(c)}</td><td class="num" style="color:var(--blue);font-weight:700">${nf(o)}</td><td class="num" style="color:var(--red-ink);font-weight:700">${nf(x)}</td><td class="num"><b>${nf(c+o+x)}</b></td></tr>`; }).join('');
+  $('dailyTbl').innerHTML=`<table><thead><tr><th>Tanggal</th><th class="num">CLOSE</th><th class="num">OPEN</th><th class="num">CANCEL</th><th class="num">Total</th></tr></thead><tbody>${tb}</tbody></table>`;
+  $('dailyTbl').querySelectorAll('tr[data-d]').forEach(tr=>tr.addEventListener('click',()=>toTable({closeDay:tr.dataset.d})));
 }
 function dcRows(){ return ALL_ROWS.filter(r=>r.st==='SELESAI'&&compDay(r)===DC.date).sort((a,b)=>(b.comp?+b.comp:0)-(a.comp?+a.comp:0)); }
 function renderDailyClose(){
@@ -2552,6 +2675,8 @@ function dcExport(){ const rows=dcRows(); if(!rows.length) return toast('Tidak a
 
 /* ---------- RCA ---------- */
 const PAL=['#2556D9','#2FB584','#F59E0B','#7C3AED','#0EA5E9','#EC4899','#14B8A6','#F97316','#64748B'];
+/* warna RCA sama di grafik, tabel, komposisi dan RCA Mitra: urutan jumlah terbanyak */
+function rcaColor(k,names){ if(k===REVIEW) return '#94A3B8'; const i=names.filter(x=>x!==REVIEW).indexOf(k); return i<0?'#CBD5E1':PAL[i%PAL.length]; }
 function renderRegion(){
   const rows=dRows(), by={};
   rows.forEach(r=>{ const m=by[r.region]=by[r.region]||{o:0,c:0,x:0,t:0}; m.t++; if(r.st==='SELESAI') m.c++; else if(r.st==='CANCEL') m.x++; else m.o++; });
@@ -2568,7 +2693,7 @@ function renderRegion(){
       scales:{x:{stacked:true,beginAtZero:true,grid:{color:GRID},ticks:{precision:0}},y:{stacked:true,grid:{display:false},ticks:{callback(v){ return shortLbl(this.getLabelForValue(v),isMob()?16:30); }}}},
       onClick:(e,els)=>{ if(els.length) toTable({region:names[els[0].index]}); } } });
   const p=document.querySelector('#regSec .reg-sub');
-  if(p) p.textContent=MASTER?'Pembagian wilayah mengacu pada sheet MasterStasiun. JABO: DKI, Banten, dan Jawa Barat bagian barat Stasiun Lemah Abang. JABAR: Lemah Abang ke arah timur.':'Data MasterStasiun belum tersedia, sehingga ditampilkan per stasiun.';
+  if(p) p.textContent=MASTER?'JABO: DKI, Banten, Jabar sebelum Lemah Abang · JABAR: Lemah Abang ke timur':'Sheet MasterStasiun belum ada, ditampilkan per stasiun.';
 }
 function renderSla(){
   const rows=dRows(), tot=rows.length, n={OVER:0,OK:0,NA:0}; rows.forEach(r=>n[r.sla]++);
@@ -2585,26 +2710,27 @@ function renderRcaExtra(){
   const rows=dRows().filter(rcaKindOk), tot=rows.length, by={};
   rows.forEach(r=>{ const k=r.review?REVIEW:r.rca; by[k]=(by[k]||0)+1; });
   const names=Object.keys(by).sort((a,b)=>by[b]-by[a]);
-  const real=names.filter(k=>k!==REVIEW);
-  $('rcaTop3').innerHTML=real.slice(0,3).map((k,i)=>`<button class="top-card" data-r="${esc(k)}"><div class="rk">PENYEBAB KE-${i+1}</div><div class="nm">${esc(k)}</div><div class="vl">${nf(by[k])}<small>WO · ${pct(by[k],tot)}</small></div></button>`).join('')||'';
+  const real=names.filter(k=>k!==REVIEW), KL=RCA_KIND==='CANCEL'?'WO CANCEL':RCA_KIND==='OPEN'?'WO OPEN':'WO CLOSE';
+  if($('rcaPieSub')) $('rcaPieSub').textContent=nf(tot)+' '+KL; if($('rcaMitraSub')) $('rcaMitraSub').textContent='10 mitra teratas · '+KL;
+  $('rcaTop3').innerHTML=real.slice(0,3).map((k,i)=>`<button class="top-card" data-r="${esc(k)}"><div class="rk">PENYEBAB #${i+1}</div><div class="nm">${esc(k)}</div><div class="vl">${nf(by[k])}<small>WO · ${pct(by[k],tot)}</small></div></button>`).join('')||'<div class="count">Belum ada RCA terklasifikasi.</div>';
   $('rcaTop3').querySelectorAll('.top-card').forEach(b=>b.addEventListener('click',()=>selectRca(b.dataset.r)));
   // pie
   emptyChart('rcaPieBox','chRcaPie','Belum ada WO pada filter ini.',!tot);
   const top=names.slice(0,7), rest=names.slice(7).reduce((s,k)=>s+by[k],0);
   const labs=top.concat(rest?['Lainnya']:[]), vals=top.map(k=>by[k]).concat(rest?[rest]:[]);
   if(chartBase()){ destroy('rcaPie'); if(tot) charts.rcaPie=new Chart($('chRcaPie'),{ type:'doughnut',
-    data:{labels:labs.map(l=>l.length>38?l.slice(0,37)+'…':l),datasets:[{data:vals,backgroundColor:labs.map((l,i)=>l===REVIEW?'#94A3B8':PAL[i%PAL.length]),borderColor:CARDC(),borderWidth:2}]},
-    options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{position:'right',labels:{boxWidth:10,boxHeight:10,font:{size:11}}},tooltip:{callbacks:{label:c=>` ${c.label}: ${nf(c.parsed)} WO (${pct(c.parsed,tot)})`}}},
+    data:{labels:labs.map(l=>l.length>52?l.slice(0,51)+'…':l),datasets:[{data:vals,backgroundColor:labs.map(l=>l==='Lainnya'?'#CBD5E1':rcaColor(l,names)),borderColor:CARDC(),borderWidth:2}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,boxHeight:10,padding:10,font:{size:12}}},tooltip:{callbacks:{label:c=>` ${c.label}: ${nf(c.parsed)} WO (${pct(c.parsed,tot)})`}}},
       onClick:(e,els)=>{ if(els.length&&top[els[0].index]) selectRca(top[els[0].index]); } } }); }
   // per mitra
   const bm={}; rows.forEach(r=>{ const m=bm[r.mitra]=bm[r.mitra]||{t:0}; m.t++; const k=r.review?REVIEW:r.rca; m[k]=(m[k]||0)+1; });
   const mn=Object.keys(bm).sort((a,b)=>bm[b].t-bm[a].t).slice(0,10), t5=names.slice(0,5);
   emptyChart('rcaMitraBox','chRcaMitra','Belum ada WO pada filter ini.',!mn.length);
   if(chartBase()){ destroy('rcaMitra'); if(mn.length){
-    const ds=t5.map((k,i)=>({label:k.length>34?k.slice(0,33)+'…':k,data:mn.map(m=>bm[m][k]||0),backgroundColor:k===REVIEW?'#94A3B8':PAL[i%PAL.length],stack:'s'}));
+    const ds=t5.map(k=>({label:k.length>44?k.slice(0,43)+'…':k,data:mn.map(m=>bm[m][k]||0),backgroundColor:rcaColor(k,names),stack:'s'}));
     ds.push({label:'Lainnya',data:mn.map(m=>bm[m].t-t5.reduce((s,k)=>s+(bm[m][k]||0),0)),backgroundColor:'#CBD5E1',stack:'s'});
     charts.rcaMitra=new Chart($('chRcaMitra'),{ type:'bar', data:{labels:mn,datasets:ds},
-      options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom',labels:{boxWidth:10,boxHeight:10,font:{size:10.5}}}},
+      options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom',labels:{boxWidth:10,boxHeight:10,font:{size:12}}}},
         scales:{x:{stacked:true,beginAtZero:true,grid:{color:GRID},ticks:{precision:0}},y:{stacked:true,grid:{display:false},ticks:{callback(v){ return shortLbl(this.getLabelForValue(v),isMob()?16:30); }}}} } }); } }
 }
 
@@ -2619,34 +2745,33 @@ function renderRca(){
   rows.forEach(r=>{ const k=r.review?REVIEW:r.rca; by[k]=(by[k]||0)+1; });
   const names=Object.keys(by).sort((a,b)=>by[b]-by[a]||a.localeCompare(b));
   const ok=rows.filter(r=>!r.review).length;
-  { const fl=(RCA_SRC?', '+RCA_SRC:'')+(RCA_SLA?', '+(RCA_SLA==='OVER'?'Over SLA':'Dalam SLA'):'');
-    $('rcaSub').textContent=RCA_KIND==='OPEN'?`Penyebab WO masih OPEN (${nf(tot)} WO${fl}). RCA mengacu pada catatan manual bila tersedia; jika belum, ditentukan dari kolom AF, AV, AW dan status WO. Persentase terhadap total WO OPEN.`:`RCA ${KL} (${nf(tot)} WO${fl}): ${nf(ok)} WO sudah terklasifikasi dan ${nf(tot-ok)} WO perlu ditinjau. Persentase terhadap total ${KL}.`; }
+  $('rcaSub').textContent=`${nf(tot)} ${KL} | ${nf(ok)} terklasifikasi | ${nf(tot-ok)} perlu review`+(RCA_SRC?' | '+RCA_SRC:'')+(RCA_SLA?' | '+(RCA_SLA==='OVER'?'Over SLA':'Dalam SLA'):'');
   // A. diagram
-  const top=names.slice(0,12), short=s=>s.length>44?s.slice(0,43)+'…':s;
-  emptyChart('rcaBox','chRca','Belum ada '+KL+' pada filter ini, sehingga RCA belum dapat dikelompokkan.',!tot);
+  const top=names.slice(0,12), short=s=>s.length>64?s.slice(0,63)+'…':s, rc=k=>rcaColor(k,names);
+  emptyChart('rcaBox','chRca','Belum ada '+KL+' pada filter ini.',!tot);
   if(chartBase()){ destroy('rca'); if(tot){
     charts.rca=new Chart($('chRca'),{ type:'bar', plugins:[valueLabels],
       data:{ labels:top.map(short), datasets:[{ data:top.map(k=>by[k]), borderRadius:4,
-        backgroundColor:top.map(k=>k===REVIEW?'#94A3B8':(RCA_SEL===k?(isDark()?'#9CC1FF':'#10265E'):C_OPEN)) }] },
+        backgroundColor:top.map(k=>RCA_SEL&&RCA_SEL!==k?rc(k)+'55':rc(k)) }] },
       options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false, layout:{padding:{right:isMob()?70:78}},
         plugins:{ legend:{display:false}, valueLabels:{texts:top.map(k=>`${nf(by[k])} (${pct(by[k],tot)})`)},
           tooltip:{callbacks:{title:it=>top[it[0].dataIndex], label:c=>` ${nf(c.parsed.x)} WO (${pct(c.parsed.x,tot)})`}} },
-        scales:{ x:{beginAtZero:true,grid:{color:GRID},ticks:{precision:0}}, y:{grid:{display:false},ticks:{callback(v){ return shortLbl(this.getLabelForValue(v),isMob()?24:44); }}} },
+        scales:{ x:{beginAtZero:true,grid:{color:GRID},ticks:{precision:0}}, y:{grid:{display:false},ticks:{font:{size:isMob()?11:12},callback(v){ return wrapLbl(this.getLabelForValue(v),isMob()?22:36); }}} },
         onClick:(e,els)=>{ if(els.length) selectRca(top[els[0].index]); } } }); } }
   // B. rekap
   const sorted=names.slice().sort((a,b)=>(RCA_SORT==='asc'?1:-1)*(by[a]-by[b])||a.localeCompare(b));
   const shown=RCA_ALL?sorted:sorted.slice(0,10);
-  $('rcaAllBtn').classList.toggle('hidden',sorted.length<=10); $('rcaAllBtn').textContent=RCA_ALL?'Tampilkan 10 teratas':`Lihat Semua RCA (${sorted.length})`;
+  $('rcaAllBtn').classList.toggle('hidden',sorted.length<=10); $('rcaAllBtn').textContent=RCA_ALL?'10 teratas':`Semua RCA (${sorted.length})`;
   $('rcaSort').value=RCA_SORT;
-  $('rcaBody').innerHTML=shown.length?shown.map(k=>{ const rank=sorted.indexOf(k)+1; return `<tr data-r="${esc(k)}"${RCA_SEL===k?' class="sel"':''}><td>${rank}</td><td>${esc(k)}</td><td class="num">${nf(by[k])}</td><td class="num">${pct(by[k],tot)}</td><td>${k===REVIEW?'<span class="b b-review">Perlu Review</span>':'<span class="b b-ok">Terklasifikasi</span>'}</td></tr>`; }).join(''):`<tr><td colspan="5"><div class="empty">Tidak ada data RCA.</div></td></tr>`;
+  $('rcaBody').innerHTML=shown.length?shown.map(k=>{ const rank=sorted.indexOf(k)+1; return `<tr data-r="${esc(k)}"${RCA_SEL===k?' class="sel"':''}><td>${rank}</td><td><span class="rca-dot" style="background:${rc(k)}"></span>${esc(k)}</td><td class="num">${nf(by[k])}</td><td class="num">${pct(by[k],tot)}</td><td>${k===REVIEW?'<span class="b b-review">Perlu Review</span>':'<span class="b b-ok">Terklasifikasi</span>'}</td></tr>`; }).join(''):`<tr><td colspan="5"><div class="empty">Tidak ada data RCA.</div></td></tr>`;
   $('rcaFoot').innerHTML=`<tr><td colspan="2"><b>Total ${KL}</b></td><td class="num"><b>${nf(tot)}</b></td><td class="num"><b>${tot?'100%':'0%'}</b></td><td></td></tr>`;
   $('rcaBody').querySelectorAll('tr[data-r]').forEach(tr=>tr.addEventListener('click',()=>selectRca(tr.dataset.r)));
   // C. drill-down
   const dr=$('rcaDrill');
-  if(!RCA_SEL){ dr.innerHTML=`<div class="count">Pilih kategori RCA untuk menampilkan daftar WO.</div>`; }
+  if(!RCA_SEL){ dr.innerHTML=`<div class="count">Pilih RCA di grafik atau tabel untuk melihat daftar WO.</div>`; }
   else{
     const list=dRows().filter(r=>rcaKindOk(r)&&(r.review?REVIEW:r.rca)===RCA_SEL);
-    dr.innerHTML=`<div class="drill-head"><b>Detail RCA per WO — ${esc(RCA_SEL)} (${nf(list.length)} WO)</b><div class="ctrl"><button class="btn btn-sm" id="drillTable">Lihat di tabel &amp; ekspor</button><button class="btn btn-sm" id="drillClose">Tutup</button></div></div>
+    dr.innerHTML=`<div class="drill-head"><b>${esc(RCA_SEL)} · ${nf(list.length)} WO</b><div class="ctrl"><button class="btn btn-sm" id="drillTable">Buka di tabel</button><button class="btn btn-sm" id="drillClose">Tutup</button></div></div>
       <div class="tscroll"><table><thead><tr><th>Nomor WO</th><th>Pelanggan / ID</th><th>Mitra</th><th>Region / Stasiun</th><th>Tanggal WO</th><th>Status</th><th>Tindakan perbaikan (AF)</th></tr></thead><tbody>${
       list.slice(0,50).map(r=>`<tr><td><button class="wo-link" data-i="${r._idx}">${esc(r.id)}</button></td><td>${esc(r.nama)||'-'}${r.cust?`<span class="sub-mute">${esc(r.cust)}</span>`:''}</td><td>${esc(r.mitra)}</td><td>${esc(r.region)}${r.stasiun&&r.stasiun!==r.region?`<span class="sub-mute">${esc(r.stasiun)}</span>`:''}</td><td>${fmtDate(r.tglWo)}</td><td>${statusBadges(r)}</td><td class="wrap-cell">${esc(r.af.length>140?r.af.slice(0,139)+'…':r.af)||'-'}</td></tr>`).join('')||`<tr><td colspan="7"><div class="empty">Tidak ada WO.</div></td></tr>`}</tbody></table></div>${list.length>50?`<div class="count" style="margin-top:6px">Menampilkan 50 dari ${nf(list.length)} WO. Gunakan "Lihat di tabel &amp; ekspor" untuk daftar lengkap.</div>`:''}`;
     dr.querySelectorAll('.wo-link').forEach(b=>b.addEventListener('click',()=>openDetail(+b.dataset.i)));
@@ -2674,14 +2799,26 @@ function renderMitra(){
   $('bandMode').value=BAND.mode; $('bandLow').value=t.lo; $('bandMid').value=t.mid;
   $('bandLow').disabled=$('bandMid').disabled=BAND.mode==='auto';
   const cntB=[0,0,0,0]; names.forEach(k=>cntB[bandOf(by[k].open,t)]++);
-  const desc=['',`1–${t.lo} WO OPEN`,t.mid>t.lo?`${t.lo+1}–${t.mid} WO OPEN`:'(tidak ada rentang)',`> ${t.mid} WO OPEN`];
-  $('bandChips').innerHTML=BANDS.slice(1).map(([k,l,c],j)=>{ const i=j+1; return `<span class="chip ${c}">${l}: ${desc[i]} (${nf(cntB[i])} mitra)</span>`; }).join('');
-  $('mitraSub').textContent=`${nf(names.filter(k=>by[k].open>0).length)} mitra memiliki WO OPEN, total ${nf(totOpen)} WO dengan ${nf(totOver)} WO Over SLA`;
-  const shown=names.filter(k=>by[k].open>0);
-  $('mitraBody').innerHTML=shown.length?shown.map((k,i)=>{ const m=by[k], b=BANDS[bandOf(m.open,t)];
-    return `<tr data-m="${esc(k)}"><td>${i+1}</td><td>${esc(k)}</td><td class="num"><b>${nf(m.open)}</b></td><td class="num" style="color:var(--red-ink);font-weight:700">${nf(m.over)}</td><td class="num">${pct(m.over,m.open)}</td><td class="num">${pct(m.open,totOpen)}</td><td><span class="chip ${b[2]}" style="padding:2px 9px">${b[1]}</span></td></tr>`; }).join(''):`<tr><td colspan="7"><div class="empty">Tidak ada WO OPEN pada filter ini.</div></td></tr>`;
-  $('mitraFoot').innerHTML=`<tr><td colspan="2"><b>Total ${nf(shown.length)} mitra</b></td><td class="num"><b>${nf(totOpen)}</b></td><td class="num"><b>${nf(totOver)}</b></td><td class="num"><b>${pct(totOver,totOpen)}</b></td><td class="num"><b>${totOpen?'100%':'0%'}</b></td><td></td></tr>`;
+  const desc=['0 WO OPEN',`1–${t.lo} WO OPEN`,t.mid>t.lo?`${t.lo+1}–${t.mid} WO OPEN`:'(tidak ada rentang)',`> ${t.mid} WO OPEN`];
+  $('bandChips').innerHTML=BANDS.map(([k,l,c],i)=>`<span class="chip ${c}">${l} · ${desc[i]} · ${nf(cntB[i])} mitra</span>`).join('');
+  $('mitraSub').textContent=`${nf(names.length)} mitra · ${nf(totOpen)} WO OPEN · ${nf(totOver)} Over SLA`;
+  emptyChart('mitraBox','chMitra','Tidak ada data mitra pada filter ini.',!names.length);
+  $('mitraBody').innerHTML=names.length?names.map((k,i)=>{ const m=by[k], b=BANDS[bandOf(m.open,t)];
+    return `<tr data-m="${esc(k)}"><td>${i+1}</td><td>${esc(k)}</td><td class="num">${nf(m.open)}</td><td class="num">${pct(m.open,totOpen)}</td><td class="num">${nf(m.over)}</td><td><span class="chip ${b[2]}" style="padding:2px 9px">${b[1]}</span></td></tr>`; }).join(''):`<tr><td colspan="6"><div class="empty">Tidak ada data.</div></td></tr>`;
+  $('mitraFoot').innerHTML=`<tr><td colspan="2"><b>Total</b></td><td class="num"><b>${nf(totOpen)}</b></td><td class="num"><b>${totOpen?'100%':'0%'}</b></td><td class="num"><b>${nf(totOver)}</b></td><td></td></tr>`;
   $('mitraBody').querySelectorAll('tr[data-m]').forEach(tr=>tr.addEventListener('click',()=>toTable({mitra:tr.dataset.m})));
+  if(!chartBase()) return; destroy('mitra'); if(!names.length) return;
+  const top=names;
+  $('mitraBox').style.height=Math.max(340,top.length*24+80)+'px';
+  emptyChart('mitraBox','chMitra','',false);
+  charts.mitra=new Chart($('chMitra'),{ type:'bar',
+    data:{ labels:top, datasets:[
+      {label:'Dalam SLA',data:top.map(k=>by[k].open-by[k].over),backgroundColor:C_OPEN,stack:'s'},
+      {label:'Over SLA',data:top.map(k=>by[k].over),backgroundColor:C_CANCEL,stack:'s'} ] },
+    options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
+      plugins:{ totalLabels:{on:true}, legend:{position:'top',labels:{boxWidth:10,boxHeight:10}}, tooltip:{callbacks:{footer:it=>{ const k=top[it[0].dataIndex]; return 'Total OPEN: '+nf(by[k].open)+' ('+pct(by[k].open,totOpen)+')'; }}} },
+      scales:{ x:{stacked:true,beginAtZero:true,position:'top',grid:{color:GRID},ticks:{precision:0}}, y:{stacked:true,grid:{display:false},ticks:{autoSkip:false,font:{size:10.5},callback(v){ return shortLbl(this.getLabelForValue(v),isMob()?20:34); }}} },
+      layout:{padding:{right:isMob()?30:52}}, onClick:(e,els)=>{ if(els.length) toTable({mitra:top[els[0].index]}); } } });
 }
 
 
@@ -2811,7 +2948,6 @@ const COLS=[
   {k:'tglClose',label:'Tanggal Close',show:()=>COLMAP.tgl_complete>=0||COLMAP.tgl_close>=0,sort:r=>r.st==='SELESAI'&&r.comp?+r.comp:0},
   {k:'nama',label:'Pelanggan',show:()=>COLMAP.nama>=0,sort:r=>r.nama.toLowerCase()},
   {k:'cust',label:'ID Pelanggan',show:()=>COLMAP.customer_id>=0},
-  {k:'onu',label:'Status ONU',show:()=>ONU.ok,sort:r=>ONU_ORD.indexOf(onuCat(r))},
   {k:'alamat',label:'Alamat',show:()=>COLMAP.alamat>=0},
   {k:'region',label:'Region',show:()=>true,sort:r=>r.region},
   {k:'stasiun',label:'Stasiun',show:()=>COLMAP.stasiun>=0,sort:r=>r.stasiun},
@@ -2854,7 +2990,6 @@ function cell(c,r,i){
     case 'visit': return `<td>${fmtDate(r.visit)}</td>`;
     case 'teknisi': return `<td>${esc(r.teknisi)||'-'}</td>`;
     case 'status': return `<td>${statusBadges(r)}</td>`;
-    case 'onu': return `<td><div class="stack">${onuBadge(r,true)}</div></td>`;
     case 'hasil': { const t=r.af; return `<td class="wrap-cell" title="${esc(t)}">${esc(t.length>110?t.slice(0,109)+'…':t)||'-'}</td>`; }
     case 'rca': return `<td class="wrap-cell">${(r.st==='SELESAI'||r.st==='CANCEL')?(r.review?`<span class="b b-review">${REVIEW}</span>${r.st==='CANCEL'?'<span class="sub-mute">'+esc(r.rca)+'</span>':''}`:esc(r.rca)+(r.manual?' <span class="b b-ok">Manual</span>':'')):`<span class="sub-mute">${esc(String(r.rca||'').replace(OX,''))}</span>`}</td>`;
     case 'sla': return `<td>${r.sla==='OVER'?'<span class="b b-over">Over SLA</span>':r.sla==='OK'?'<span class="b b-ok">Dalam SLA</span>':'<span class="sub-mute">-</span>'}${r.umur!=null?`<span class="sub-mute">Umur ${nf(r.umur)} hari</span>`:''}</td>`;
@@ -2914,7 +3049,7 @@ function openDetail(i){
     <div class="grid3">
       <div><div class="k">Status Terkini</div><div class="v">${statusBadges(r)}</div></div>
       ${it('Status Asli (Kolom D)',r.statusRaw)}${it('SLA (Kolom H)',(r.slaRaw||'-')+((r.sla==='OVER'&&!/over/i.test(r.slaRaw))?' — Over SLA':''))}
-      ${it('Nama Pelanggan',r.nama)}${it('ID Pelanggan',r.cust)}${ONU.ok?`<div><div class="k">Status ONU</div><div class="v"><div class="stack">${onuBadge(r,true)}${onuOf(r)&&onuOf(r).sn?`<span class="sub-mute">SN ${esc(onuOf(r).sn)}</span>`:''}</div></div></div>`:''}${it('Jenis Pekerjaan',r.kategori)}${SRC_ON()?it('Sumber WO',r.sumber):''}
+      ${it('Nama Pelanggan',r.nama)}${it('ID Pelanggan',r.cust)}${it('Jenis Pekerjaan',r.kategori)}${SRC_ON()?it('Sumber WO',r.sumber):''}
       ${it('Alamat',r.alamat)}${it('Region',r.region)}${it('Mitra',r.mitra)}
       ${it('Work Order Created At (A)',r.rel?fmtDT(r.rel):fmtDate(r.tglWo))}${it('Jadwal Visit',fmtDate(r.visit))}${it('Teknisi',r.teknisi)}
       ${it('Tanggal Close',r.st==='SELESAI'?(r.comp?fmtDT(r.comp):'-'):(r.st==='CANCEL'?'WO dibatalkan':'Belum close (WO OPEN)'))}${r.st==='OPEN'||isOpen(r)?it('Umur WO OPEN',fmtUmur(umurJam(r))):''}${r.dur!=null&&r.st==='SELESAI'?it('SLA (Created → Completed)',fmtDur(r.dur)):''}${r.stasiun?it('Stasiun',r.stasiun):''}${r.umur!=null?it('Umur WO',nf(r.umur)+' hari'):''}
@@ -3059,7 +3194,7 @@ function ovImport(file){ if(!file) return; const fr=new FileReader(); fr.onload=
 /* ---------- Ekspor & salin ---------- */
 function exportRows(){
   return FILTERED.map((r,i)=>({ 'No':i+1,'Nomor WO':r.id,'Tanggal WO':fmtDate(r.tglWo),'Nama Pelanggan':r.nama,'ID Pelanggan':r.cust,'Alamat':r.alamat,'Region':r.region,'Mitra':r.mitra,
-    'Jenis Pekerjaan':r.kategori,'Sumber WO':r.sumber,'Jadwal Visit':fmtDate(r.visit),'Teknisi':r.teknisi,'Status WO':stCat(r),'Status ONU':ONU.ok?ONU_CAT[onuCat(r)].l:'','SN ONU':(onuOf(r)||{}).sn||'','Status Asli (D)':r.statusRaw,'Status SLA (H)':r.slaRaw,'Over SLA':r.sla==='OVER'?'Ya':'Tidak',
+    'Jenis Pekerjaan':r.kategori,'Sumber WO':r.sumber,'Jadwal Visit':fmtDate(r.visit),'Teknisi':r.teknisi,'Status WO':stCat(r),'Status Asli (D)':r.statusRaw,'Status SLA (H)':r.slaRaw,'Over SLA':r.sla==='OVER'?'Ya':'Tidak',
     'Stasiun':r.stasiun,'WO Created':r.rel?fmtDT(r.rel):'','Visit Completed':r.comp?fmtDT(r.comp):'','SLA Created-Completed (jam)':r.dur==null?'':+r.dur.toFixed(2),'Umur WO (hari)':r.umur==null?'':r.umur,'Action Description (AF)':r.af,'Kerusakan Karena (AV)':r.av,'Tipe Damage (AW)':r.aw,'RCA (Auto/Manual)':(r.st==='SELESAI'||r.st==='CANCEL')?r.rca:'WO belum selesai - RCA belum ada','Konsistensi AF/AV/AW':r.st==='SELESAI'?(r.konsis||'selaras'):'','RCA Manual':r.manual?'Ya':'','Status tindak lanjut':r.ovr?r.ovr.fu||'':'','Dugaan penyebab (OPEN)':r.ovr?r.ovr.cause||'':'','PIC':r.ovr?r.ovr.pic||'':'','Catatan manual':r.ovr?r.ovr.note||'':'' }));
 }
 function download(blob,name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
@@ -3107,16 +3242,19 @@ function resetFilters(){ F=Object.assign({},F0); page=1; buildFilters(); applyFi
    EVENT
    ============================================================ */
 document.addEventListener('DOMContentLoaded',()=>document.documentElement.classList.add('siap'));
-const NAV_PENDEK={dashboard:'Beranda',detail:'Detail',kpi:'KPI',followup:'Follow Up',peta:'Peta'};
+const NAV_PENDEK={dashboard:'Beranda',detail:'Detail',kpi:'KPI',tim:'Tim',followup:'Follow Up',peta:'Peta'};
 $('ptabs').innerHTML=NAV.map(([v,i,l])=>`<a href="#${v}" data-v="${v}">${l}</a>`).join('');
 $('nav').innerHTML=NAV.map(([v,i,l])=>`<a href="#${v}" data-v="${v}" title="${l}">${ic(i)}<span class="nl">${l}</span><span class="ns">${NAV_PENDEK[v]||l}</span></a>`).join('')+
+  `<a href="#" id="pdfNav" class="pdf-nav" title="Unduh halaman ini sebagai PDF">${ic('download')}<span class="nl">Unduh PDF</span><span class="ns">PDF</span></a>`+
   `<a href="#" id="pasangApp" style="display:none;margin-top:10px;border:1px dashed var(--line)">${ic('smartphone')}<span>Pasang Aplikasi di HP</span></a>`;
+$('pdfNav').addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); unduhPdf(); });
+$('pdfBtn').addEventListener('click',()=>unduhPdf());
 /* v22: aplikasi HP (PWA) - bisa di-install dari Chrome Android ("Instal aplikasi") */
 let PASANG=null;
 if('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 
 /* v23.2: cek versi baru (tanpa hapus aplikasi). Saat rilis: naikkan APP_VERSI di sini DAN di version.json. */
-const APP_VERSI='28.4';
+const APP_VERSI='28.3';
 let VERSI_BARU='';
 async function cekVersi(){
   if(!/^https?:/.test(location.protocol)) return;
@@ -3203,7 +3341,6 @@ document.querySelectorAll('#rcaKind button').forEach(b=>b.addEventListener('clic
 document.querySelectorAll('#rcaSrc button').forEach(b=>b.addEventListener('click',()=>{ RCA_SRC=b.dataset.k; RCA_SEL=''; renderRca(); renderRcaExtra(); refreshIcons(); }));
 document.querySelectorAll('#rcaSla button').forEach(b=>b.addEventListener('click',()=>{ RCA_SLA=b.dataset.k; RCA_SEL=''; renderRca(); renderRcaExtra(); refreshIcons(); }));
 document.querySelectorAll('#dailyRange button').forEach(b=>b.addEventListener('click',()=>{ DAILY_RANGE=+b.dataset.n; renderDaily(); }));
-document.querySelectorAll('#dailyView button').forEach(b=>b.addEventListener('click',()=>{ DAILY_VIEW=b.dataset.v; try{localStorage.setItem('starlite_daily_view',DAILY_VIEW);}catch(e){} renderDaily(); }));
 $('rcaSort').addEventListener('change',e=>{ RCA_SORT=e.target.value; renderRca(); });
 $('rcaAllBtn').addEventListener('click',()=>{ RCA_ALL=!RCA_ALL; renderRca(); });
 ['bandMode','bandLow','bandMid'].forEach(id=>$(id).addEventListener('change',()=>{ BAND.mode=$('bandMode').value; if(BAND.mode==='manual'){ BAND.low=+$('bandLow').value||10; BAND.mid=+$('bandMid').value||25; } try{ localStorage.setItem('starlite_wo_band_v1',JSON.stringify(BAND)); }catch(e){} renderMitra(); }));
