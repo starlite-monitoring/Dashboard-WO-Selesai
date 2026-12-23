@@ -551,7 +551,11 @@ body.pdf-mode .view.show{animation:none!important;} body.pdf-mode .view.show *{a
 .search input:focus{background:var(--card);outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft);}
 .pie-wrap{display:grid;grid-template-columns:minmax(200px,260px) 1fr;gap:18px;align-items:center;}
 .pie-wrap .cbox{height:260px;}
-.pie-lg{display:flex;flex-direction:column;gap:4px;max-height:300px;overflow:auto;}
+.pie-lg{display:flex;flex-direction:column;gap:2px;}
+#rcaPieBox{height:300px!important;max-width:340px;width:100%;margin:0 auto;}
+#rcaPieLg{border-top:1px solid var(--line);padding-top:10px;}
+#rcaPieLg .pl-i{grid-template-columns:12px minmax(0,1fr) 48px 56px;padding:8px 10px;border-bottom:1px dashed var(--line);border-radius:0;} #rcaPieLg .pl-i:last-child{border-bottom:0;}
+#rcaPieLg .pl-i b{text-align:right;} #rcaPieLg .pl-n{white-space:normal;word-break:break-word;}
 .pl-i{display:grid;grid-template-columns:10px 1fr auto auto;gap:8px;align-items:center;padding:6px 8px;border:0;border-radius:8px;background:none;color:var(--ink);text-align:left;cursor:pointer;font:500 12.5px Inter,sans-serif;}
 .pl-i:hover{background:var(--blue-soft,#EEF4FF);} .pl-i i{width:10px;height:10px;border-radius:3px;} .pl-i b{font-variant-numeric:tabular-nums;} .pl-i em{font-style:normal;color:var(--mute);font-size:12px;min-width:44px;text-align:right;}
 .pl-n{line-height:1.3;}
@@ -1186,7 +1190,7 @@ html{scroll-behavior:smooth;}
       </section>
 
       <section class="two two-eq sec">
-        <div class="card panel"><div class="panel-head"><div><h2>Komposisi Penyebab</h2><div class="sub" id="rcaPieSub"></div></div></div><div class="pie-wrap"><div class="cbox" id="rcaPieBox"><canvas id="chRcaPie"></canvas></div><div class="pie-lg" id="rcaPieLg"></div></div></div>
+        <div class="card panel"><div class="panel-head"><div><h2>Komposisi Penyebab</h2><div class="sub" id="rcaPieSub"></div></div></div><div class="pie-wrap" style="grid-template-columns:1fr;gap:14px"><div class="cbox" id="rcaPieBox"><canvas id="chRcaPie"></canvas></div><div class="pie-lg" id="rcaPieLg"></div></div></div>
         <div class="card panel"><div class="panel-head"><div><h2>RCA Mitra</h2><div class="sub" id="rcaMitraSub"></div></div></div><div class="cbox tall" id="rcaMitraBox"><canvas id="chRcaMitra"></canvas></div></div>
       </section>
 
@@ -2998,7 +3002,7 @@ function renderRcaExtra(){
   $('rcaPieLg').querySelectorAll('.pl-i').forEach(b=>b.onclick=()=>{ const k=top[+b.dataset.i]; if(k) selectRca(k); });
   if(chartBase()){ destroy('rcaPie'); if(tot) charts.rcaPie=new Chart($('chRcaPie'),{ type:'doughnut',
     data:{labels:labs.map(l=>l.length>52?l.slice(0,51)+'…':l),datasets:[{data:vals,backgroundColor:labs.map(l=>l==='Lainnya'?'#CBD5E1':rcaColor(l,names)),borderColor:CARDC(),borderWidth:2}]},
-    options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.label}: ${nf(c.parsed)} WO (${pct(c.parsed,tot)})`}}},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'58%',layout:{padding:10},plugins:{legend:{display:false},tooltip:{callbacks:{title:it=>{ const l=labs[it[0].dataIndex]||'', w=l.split(' '), L=['']; w.forEach(x=>{ if((L[L.length-1]+' '+x).length>42) L.push(x); else L[L.length-1]=(L[L.length-1]+' '+x).trim(); }); return L; },label:c=>` ${nf(c.parsed)} WO (${pct(c.parsed,tot)})`}}},
       onClick:(e,els)=>{ if(els.length&&top[els[0].index]) selectRca(top[els[0].index]); } } }); }
   // per mitra
   const bm={}; rows.forEach(r=>{ const m=bm[r.mitra]=bm[r.mitra]||{t:0}; m.t++; const k=r.review?REVIEW:r.rca; m[k]=(m[k]||0)+1; });
