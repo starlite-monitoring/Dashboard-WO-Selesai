@@ -1506,6 +1506,7 @@ function composeRca(av,aw,af,prefComp){
     return 'Patchcord rusak - Penggantian patchcord & pengecekan Optical Power';
   }
   if(comp==='Kabel DW'){
+    if(/\bodp\b/.test(t)&&/fisik|box|repair|rusak|pecah|patah|cover|tutup/.test(t)&&!/kabel|\bdw\b|drop|patch/.test(t)) return 'ODP rusak secara fisik - Repair box ODP oleh Mitra & pengecekan Optical Power';
     if(RE.bending.test(t)) return 'Kabel DW bending - Dilakukan pelurusan & penataan ulang kabel DW & pengecekan Optical Power';
     if(RE.putus.test(t)) return 'Kabel DW putus - Proses penarikan ulang kabel DW oleh Mitra & pengecekan Optical Power';
     if(/sambung|splic|\bjoint|optik\s*bad/.test(t)) return 'Kabel DW - Penyambungan ulang & pengecekan Optical Power';
@@ -1544,8 +1545,53 @@ function composeRca(av,aw,af,prefComp){
   const parts=[head?UP1(head):'', cause?(/^(akibat|karena)\b/.test(cause)?cause:'akibat '+cause):'', act].filter(Boolean);
   return parts.join(' - ');
 }
+/* v28.5: RCA dipelajari dari laporan RCA manual (Action Description/AF → kalimat RCA laporan) */
+function learnedRca(av,aw,af){
+  const A=String(af||'').replace(/\u00a0/g,' ').toUpperCase().replace(/\s+/g,' ').trim(); if(!A) return null;
+  const t=[av,aw,af].join(' | ').toLowerCase().replace(/\s+/g,' ');
+  const has=re=>re.test(t), OP=' & pengecekan Optical Power';
+  const AVt=String(av||'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').replace(/^akibat\s+/i,'').trim();
+  const avOk=AVt&&!/^(lainnya|lain-lain|other|others|-|none|null)$/i.test(AVt);
+  const AK=avOk?'Akibat '+AVt.toLowerCase().replace(/\b(ont|onu|dw|odp|odc|olt|ip|sfp|opm|fo)\b/g,m=>m.toUpperCase()):'';
+  const dwB='Kabel DW bending - Dilakukan pelurusan & penataan ulang kabel DW'+OP, dwP='Kabel DW putus - Proses penarikan ulang kabel DW oleh Mitra'+OP;
+  if(/^AUTORECOVERY/.test(A)) return 'Autorecovery (Internet Kembali Normal)';
+  if(/^KONFIGURASI ULANG/.test(A)) return 'Tidak ada Internet IP Lepas - Konfigurasi Ulang - Binding Ulang';
+  if(/RESET|RESTART ONT/.test(A)) return 'Tidak ada Internet - Dilakukan restart ONT - Edukasi Pelanggan';
+  if(/^DISMANTLE/.test(A)) return 'Dismantle (berhenti langganan)';
+  if(/REPLACE ADAPTOR|GANTI ADAPTOR|MENGGANTI ADAPTOR/.test(A)) return 'Adaptor ONT rusak - Penggantian adaptor';
+  if(/^REPLACE BARREL ONT/.test(A)) return 'Barrel ONT rusak - Penggantian Barrel ONT';
+  if(/^CLEANING BARREL|^CLEANING PIGTAIL/.test(A)) return 'Barrel kotor - Dilakukan cleaning barrel oleh Mitra';
+  if(/^REPLACE BARREL/.test(A)) return has(RE.kotor)?'Barrel kotor - Dilakukan cleaning barrel oleh Mitra':'Barrel ONT rusak - Penggantian Barrel ONT';
+  if(/REPAIR BOX OD[CP]|REPLACE SPLITTER|CHANGEPORT|CHANGE PORT/.test(A)) return 'ODP Rusak Vandalisme - Pergantian Spliter'+OP;
+  if(/PLUG UN ?PLUG PIGTAIL ONT/.test(A)) return 'ONT - '+(AK||'Akibat pigtail longgar')+' - Plug un plug pigtail ONT';
+  if(0) return 'ONT - akibat pigtail longgar - Plug un plug pigtail ONT';
+  if(/PLUG UN ?PLUG PIGTAIL/.test(A)) return 'Konektor/Barrel bending - akibat bending - Plug un plug pigtail';
+  if(/REPAIR PIGTAIL ONT/.test(A)) return has(RE.kotor)?'Barrel kotor - Dilakukan cleaning barrel oleh Mitra':'ONT bending - akibat pigtail bending - Repair pigtail ONT';
+  if(/REPAIR PIGTAIL\/CORE|REPLACE PIGTAIL|SPLICING PIGTAIL/.test(A)) return 'Konektor/Barrel bending - '+(AK||'Akibat bending karena manusia')+' - Repair pigtail/core';
+  if(/^MENGGANTI ONT|^REPLACE ONT|^GANTI ONT/.test(A)){
+    if(AK) return 'ONT rusak - '+AK+' - Penggantian ONT'+(has(/\bair\b|basah|bocor/)?OP:'');
+    if(has(/\bair\b|basah|hujan|bocor/)) return 'ONT rusak - Akibat ONT rusak terkena air - Penggantian ONT'+OP;
+    if(has(/terbakar|petir|gosong|korslet/)) return 'ONT rusak - Akibat ONT rusak terbakar - Penggantian ONT';
+    if(has(/\bolt\b/)) return 'ONT - Akibat penggantian OLT - Penggantian ONT';
+    if(has(RE.manusia)||has(/pelanggan|jatuh|banting/)) return 'ONT rusak - Akibat aktivitas manusia/pelanggan - Penggantian ONT';
+    return 'ONT rusak - Akibat ONT rusak mati total - Penggantian ONT';
+  }
+  if(/RE-?SPLICING \(SAMBUNG|SAMBUNG ULANG/.test(A)) return has(/optik\s*bad|sambungan/)?'Akibat sambungan optik bad - Penyambungan ulang'+OP:'DW Precon - Putus karena manusia - Penyambungan ulang'+OP;
+  if(/DW SPLICE|JUMPER KABEL|REPAIR KABEL|SPLICING AT CLOSURE|FO SPLICE/.test(A)){
+    if(has(RE.bending)) return dwB; if(has(RE.putus)) return dwP;
+    return /REPAIR KABEL/.test(A)?dwB:dwP;
+  }
+  if(/MENGGANTI KABEL|GANTI KABEL|REPLACE (DW|KABEL|CABLE)/.test(A)){
+    const dmg=has(RE.bending)?'bending':'putus';
+    let c=has(RE.binatang)?'gangguan binatang':has(RE.pohon)?'pohon':has(RE.kendaraan)?'kendaraan':has(RE.manusia)?'aktivitas manusia/vandalisme':has(RE.konstruksi)?'pembangunan/konstruksi':'';
+    if(!c&&AK) return 'DW Precon - '+AK+' - Penggantian kabel secara keseluruhan'+OP;
+    return 'DW Precon - Kabel '+dmg+(c?' akibat '+c:'')+' - Penggantian kabel secara keseluruhan'+OP;
+  }
+  return null;
+}
 function classifyRca(av,aw,af){
   const fx=rcaCheck(av,aw,af); av=fx.av; aw=fx.aw; af=fx.af;
+  { const L=learnedRca(av,aw,af); if(L) return { label:L, review:false, learned:true }; }
   const t=[av,aw,af].join(' | ').toLowerCase().replace(/\s+/g,' ').trim();
   if(!t.replace(/[|\s]/g,'')) return { label:REVIEW, review:true, why:'Kolom AV, AW dan AF kosong.' };
   const fb=(why)=>{ const c=composeRca(av,aw,af,fx.comp); return c?{label:c,review:false,composed:true}:{label:REVIEW,review:true,why}; };
@@ -1576,19 +1622,21 @@ function classifyRca(av,aw,af){
 const OX='';
 const OPEN_RULES=[
   [/belum\s*masuk.{0,25}(akun|lead)|tidak\s*muncul.{0,25}(akun|lead)|akun\s*lead/,'WO belum masuk ke akun Lead Mitra yang bersangkutan - Sudah dilakukan pengecekan melalui Dashboard, namun WO belum muncul pada akun Lead tersebut'],
-  [/take\s*over|pindah\s*(ke\s*)?mitra|mitra\s*baru/,'Proses Take Over ke mitra baru'],
-  [/sudah\s*(normal|nyala|baik)|kembali\s*normal|autorecover|normal\s*sendiri/,'Internet sudah normal - Proses closing WO sedang ditindaklanjuti oleh Mitra.'],
+  [/take\s*over|pindah\s*(ke\s*)?mitra|mitra\s*baru/,'Proses Migrasi Pelanggan ke Mitra baru'],
+  [/sudah\s*(normal|nyala|baik)|kembali\s*normal|autorecover|normal\s*sendiri/,'Internet Kembali Normal - Proses Close bersama Mitra'],
+  [/mati\s*listrik|listrik\s*padam|pemadaman|\bpln\b/,'Impact Mati Listrik - Proses Binding terhambat - On Proses Close oleh Mitra'],
+  [/luar\s*kota|mudik|pulang\s*kampung/,'Pelanggan sedang berada di luar kota - Plan Visit dijadwalkan sesuai ketersediaan pelanggan.'],
   [/vandal|dirusak|pencurian|dicuri/,'Vandalisme - Kabel putus akibat aktivitas manusia - Proses perbaikan kabel oleh Mitra.'],
-  [/tidak\s*(ada\s*)?di\s*(tempat|lokasi|rumah)|tidak\s*berada\s*di\s*rumah|rumah\s*kosong|tidak\s*ada\s*orang|pelanggan\s*(sedang\s*)?(keluar|pergi|kerja|mudik)|luar\s*kota|tidak\s*ada\s*penghuni/,'Pelanggan tidak berada di rumah - Sudah dikonfirmasi kepada pelanggan - Menunggu konfirmasi jadwal Visit ulang dari pelanggan.'],
-  [/tidak\s*(bisa|dapat)\s*dihubungi|no\s*answer|tidak\s*(ada\s*)?(respon|jawab)|tidak\s*merespon|tidak\s*diangkat|nomor\s*(tidak\s*aktif|salah)|\bslow\s*resp/,'Pelanggan tidak dapat dihubungi - Sudah dilakukan konfirmasi, namun belum ada respons dari pelanggan - Menunggu konfirmasi jadwal Visit ulang.'],
+  [/tidak\s*(ada\s*)?di\s*(tempat|lokasi|rumah)|tidak\s*berada\s*di\s*rumah|rumah\s*kosong|tidak\s*ada\s*orang|pelanggan\s*(sedang\s*)?(keluar|pergi|kerja|mudik)|luar\s*kota|tidak\s*ada\s*penghuni/,'Pelanggan tidak ada di rumah - Mitra sudah konfirmasi ke pelanggan - Plan Visit sesuai jadwal pelanggan.'],
+  [/tidak\s*(bisa|dapat)\s*dihubungi|no\s*answer|tidak\s*(ada\s*)?(respon|jawab)|tidak\s*merespon|tidak\s*diangkat|nomor\s*(tidak\s*aktif|salah)|\bslow\s*resp/,'Pelanggan tidak dapat dihubungi - Rumah dalam kondisi kosong - Menunggu konfirmasi dari pelanggan untuk jadwal Visit ulang.'],
   [/(minta|request|permintaan).{0,25}(jadwal|reschedule|besok|ulang|ganti\s*hari)|reschedul|jadwal\s*ulang|dijadwalkan|replan|janji(an)?\s*(besok|lusa|hari)/,'Reschedule atas permintaan pelanggan - Pelanggan sudah dikonfirmasi - Plan Visit sesuai jadwal baru dari pelanggan.'],
-  [/massal|backbone|feeder|fo\s*cut|redaman\s*tinggi|putus\s*masal|gangguan\s*(jaringan|massal|odc|olt)|\bodc\b|\bolt\b|los\s*(massal|banyak)/,'FO Cut - Redaman tinggi - Proses perbaikan jaringan (ODC/Feeder/backbone) sedang berlangsung oleh Mitra.'],
+  [/massal|backbone|feeder|fo\s*cut|redaman\s*tinggi|putus\s*masal|gangguan\s*(jaringan|massal|odc|olt)|\bodc\b|\bolt\b|los\s*(massal|banyak)/,'Issue Redaman Tinggi - On Proses paralel pekerjaan close oleh Mitra'],
   [/material|\bstok|\bstock|ont\s*(habis|kosong)|menunggu\s*(perangkat|ont|barang)|perangkat\s*(belum|tidak)\s*(ada|tersedia)/,'Menunggu material / perangkat - Material sedang disiapkan oleh Mitra - Plan Visit setelah material tersedia.'],
-  [/izin|perizinan|pengelola|apartemen|gedung|satpam|akses\s*(tertutup|ditolak|terkunci)|warga\s*menolak|rt\s*\/?\s*rw/,'Kendala perizinan / akses lokasi - Koordinasi dengan warga/pengelola sedang berlangsung oleh Mitra.'],
+  [/izin|perizinan|pengelola|apartemen|gedung|satpam|akses\s*(tertutup|ditolak|terkunci)|warga\s*menolak|rt\s*\/?\s*rw/,'Issue Perizinan Relokasi Kabel - Proses pekerjaan dilakukan paralel bersama Mitra'],
   [/tiang|tarik\s*(ulang\s*)?kabel|penarikan|kabel\s*(tidak\s*sampai|kurang)|jarak\s*(jauh|terlalu)/,'Butuh penarikan kabel / tiang tambahan - Proses penarikan ulang kabel sedang berlangsung oleh Mitra.'],
-  [/hujan|cuaca|banjir|petir/,'Kendala cuaca hujan - Pelanggan sudah dikonfirmasi - Menunggu konfirmasi jadwal Visit ulang dari pelanggan.'],
-  [/(tim|teknisi|anggota|personel).{0,15}sakit/,'Tim Mitra sedang sakit sehingga terjadi kekurangan personel - Plan Visit dijadwalkan ulang oleh Mitra.'],
-  [/teknisi\s*(penuh|kurang|terbatas|tidak\s*ada)|kekurangan\s*(tim|teknisi|personel)|antri(an)?|overload|belum\s*ada\s*teknisi/,'Kekurangan Tim Mitra - Proses paralel pekerjaan Close WO Visit bersama Mitra.']
+  [/hujan|cuaca|banjir|petir/,'Terkendala Hujan - Mitra sudah konfirmasi pelanggan, Plan Visit hari ini'],
+  [/(tim|teknisi|anggota|personel).{0,15}sakit/,'Tim Mitra sedang sakit - Pelanggan sudah konfirmasi dan siap dikunjungi sesuai jadwal baru'],
+  [/teknisi\s*(penuh|kurang|terbatas|tidak\s*ada)|kekurangan\s*(tim|teknisi|personel)|antri(an)?|overload|belum\s*ada\s*teknisi/,'Kekurangan Tim MS - On Proses paralel oleh Mitra']
 ];
 function classifyOpen(statusRaw,af,av,aw,note){
   const t=[note,af,av,aw].map(cleanFld).join(' | ').toLowerCase().replace(/\s+/g,' ');
@@ -1597,7 +1645,7 @@ function classifyOpen(statusRaw,af,av,aw,note){
   if(/reschedul/.test(s)) return OX+'WO di-reschedule - Alasan belum dicatat - Need Feedback Mitra';
   if(/sedang\s*dikerjakan|progress|proses/.test(s)) return OX+'WO Visit sedang dikerjakan - Proses perbaikan sedang berlangsung oleh Mitra.';
   if(/assign/.test(s)) return OX+'Plan Visit - Teknisi sudah di-assign, kunjungan ke lokasi sedang dijadwalkan oleh Mitra.';
-  if(/distribusi/.test(s)) return OX+'Need Feedback Mitra - WO sudah didistribusikan, belum di-assign ke teknisi.';
+  if(/distribusi/.test(s)) return OX+'Need Feedback Mitra';
   return OX+'Need Feedback Mitra - Status WO belum tercatat.';
 }
 /* RCA untuk WO CANCEL (WO Dibatalkan): dibaca dari AF, AV, AW dan status kolom D */
